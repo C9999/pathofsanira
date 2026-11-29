@@ -1712,3 +1712,5 @@ Esta seção prevalece sobre qualquer referência anterior a cinco jogadores, ra
 - Os níveis de teste 1 a 4 também encerram após 45 segundos. O nível 5 permanece sem limite de duração; o aumento adicional de 10% de velocidade continua sendo aplicado ao completar 60 segundos no nível 5.
 - A tela de tiragem de cartas passa a exibir os controles **Tela cheia** e **Música: ligada/desligada**, sincronizados com os mesmos estados e ações dos controles da tela inicial.
 - As alterações foram espelhadas em `index.html` e `beta.html`; a Beta mantém apenas o sufixo no título. A versão permanece v1.59, sem alteração de numeração solicitada.
+
+- Os dois controles da tiragem usam os mesmos posicionamentos de canto dos controles da tela inicial: tela cheia no alto à direita e música embaixo à direita.
