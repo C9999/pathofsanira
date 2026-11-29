@@ -99,7 +99,7 @@ button.alt{background:#2E2760;color:#F5EFE0;border:1px solid #6B5FB5}
 <button id="tb" aria-label="Ativar poder da Torre" title="Ativar poder da Torre">⚡</button>
 <div id="menu" class="scr"><h1>Path of Sanira</h1><img id="homeSanira" src="assets/sanira/sanira-frente-modular.svg" alt="Sanira flutuando" draggable="false"><p id="loginStatus">Entre com sua conta Google autorizada para jogar e participar do ranking.</p><div id="googleLogin"></div><button id="randomMode" class="off">Tirar a sorte através das cartas</button></div>
 
-<div id="draw" class="scr off"><div id="drawTitleSlot"><h2>Sua tiragem</h2><button id="go" class="off">Começar a meditar</button></div><div id="cards"></div></div>
+<div id="draw" class="scr off"><div id="drawTitleSlot"><h2>Sua tiragem</h2><button id="go" class="off">Começar a meditar</button></div><div id="cards"></div><div id="drawControls"><button id="drawFullscreenToggle" class="alt">Tela cheia</button><button id="drawMusicToggle" class="alt">Música: ligada</button></div></div>
 <div id="end" class="scr off"></div>
 <div id="homeControls"><button id="homeFullscreenToggle" class="alt">Tela cheia</button><button id="homeMusicToggle" class="alt">Música: ligada</button><button id="homeRankingToggle" class="alt">Ranking geral</button></div>
 
@@ -210,7 +210,7 @@ function showDraw(mode='random'){
   if(mode==='random')cards=drawCards();
   else cards=[...document.querySelectorAll('.custom-power:checked')].map(input=>CARDS.find(c=>c.id===input.value));
   state='draw';
-  $('menu').classList.add('off');$('end').classList.add('off');$('draw').classList.remove('off');$('go').classList.add('off');$('tb').style.display='none';$('homeControls').style.display='none';
+  $('menu').classList.add('off');$('end').classList.add('off');$('draw').classList.remove('off');$('go').classList.add('off');$('tb').style.display='none';$('homeControls').style.display='none';$('drawControls').style.display='block';
   const box=$('cards');box.innerHTML='';
   cards.forEach((c,i)=>{
     const el=document.createElement('div');el.className='card';
@@ -234,7 +234,7 @@ function startRun(){
  const has=id=>cards.some(c=>c.id===id);P={};CARDS.forEach(c=>P[c.id]=has(c.id));
  U={forca:0,louco:0,mago:0,sacer:0,imper:0,carro:0,eremita:0,roda:0,morte:0,torre:0,lua:0,sol:0};
  const peak=70,g=1800;S={dist:0,z:0,vz:0,g,v0:Math.sqrt(2*g*peak),air:0,float:0,spin:0,score:0,coins:0,stars:0,flash:0,resolved:0,hits:0,lives:(P.forca?3:1)+(P.imper?1:0),invuln:0,face:0,shield:false,shieldT:0,slowE:2,sacerFalls:2,sacerCooldown:0,sacerAura:0,morteUsed:false,morteGray:false,torreUsed:false,gold:0,bonus:0,ending:0,dead:false,t:0,hudVisible:false,speed:300*(1+(testMode&&testLevel===4?.15:testMode&&testLevel===5?.30:0)+(P.carro?.40:0)),level:testMode?testLevel:1,levelElapsed:0,transitionPhase:null,transitionTimer:0,transitionProgress:0,worldFrom:1,nextObstacleWx:760,nextDreamWx:1120,previousObstacle:'',elapsed:0,level5Boost:false,musicLabelUntil:3};
- items=[];groundSlope=0;currentRankId=null;resetMusicDeck();selectNextMusicTrack();$('tb').style.display='none';$('homeControls').style.display='none';$('menu').classList.add('off');$('draw').classList.add('off');$('end').classList.add('off');PX=W/2;$('powerBtn').style.display='none';state='intro';S.intro=3;last=performance.now();
+ items=[];groundSlope=0;currentRankId=null;resetMusicDeck();selectNextMusicTrack();$('tb').style.display='none';$('homeControls').style.display='none';$('drawControls').style.display='none';$('menu').classList.add('off');$('draw').classList.add('off');$('end').classList.add('off');PX=W/2;$('powerBtn').style.display='none';state='intro';S.intro=3;last=performance.now();
 }
 function gy(x){return 190+groundSlope*x}
 function jump(){
@@ -300,8 +300,13 @@ const MUSIC_TRACKS=[
 let audioOn=true,audioCtx=null,ambientNodes=null,musicDeck=[],musicDeckPosition=-1;
 function resetMusicDeck(){musicDeck=Array.from({length:MUSIC_TRACKS.length},(_,i)=>i);for(let i=musicDeck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[musicDeck[i],musicDeck[j]]=[musicDeck[j],musicDeck[i]];}musicDeckPosition=-1;}
 function selectNextMusicTrack(){musicDeckPosition++;const index=musicDeck[musicDeckPosition%musicDeck.length];S.musicIndex=index;S.currentMusicName=MUSIC_TRACKS[index].name;if(musicDeckPosition===0){if(audioOn)startMeditationAudio(index);}else if(audioOn)changeMeditationTrack(index);}
-function refreshMusicButton(){$('homeMusicToggle').textContent='Música: '+(audioOn?'ligada':'desligada');}
-$('homeMusicToggle').addEventListener('click',()=>{audioOn=!audioOn;if(audioOn){startMeditationAudio(state==='play'||state==='intro'?(Number.isInteger(S.musicIndex)?S.musicIndex:0):0);}else stopMeditationAudio();refreshMusicButton();});
+function refreshMusicButton(){const label='Música: '+(audioOn?'ligada':'desligada');$('homeMusicToggle').textContent=label;$('drawMusicToggle').textContent=label;}
+ function toggleMusic(){audioOn=!audioOn;if(audioOn){startMeditationAudio(state==='play'||state==='intro'?(Number.isInteger(S.musicIndex)?S.musicIndex:0):0);}else stopMeditationAudio();refreshMusicButton();}
+ $('homeMusicToggle').addEventListener('click',toggleMusic);$('drawMusicToggle').addEventListener('click',toggleMusic);
+ async function toggleFullscreen(){try{if(!document.fullscreenElement){await document.documentElement.requestFullscreen();}else{await document.exitFullscreen();}}catch(e){console.warn('Tela cheia indisponível neste navegador.',e);}}
+ $('homeFullscreenToggle').addEventListener('click',toggleFullscreen);$('drawFullscreenToggle').addEventListener('click',toggleFullscreen);
+ document.addEventListener('fullscreenchange',()=>{const label=document.fullscreenElement?'Sair da tela cheia':'Tela cheia';$('homeFullscreenToggle').textContent=label;$('drawFullscreenToggle').textContent=label;});
+ refreshMusicButton();});
 $('homeFullscreenToggle').addEventListener('click',async()=>{try{if(!document.fullscreenElement){await document.documentElement.requestFullscreen();$('homeFullscreenToggle').textContent='Sair da tela cheia';}else{await document.exitFullscreen();$('homeFullscreenToggle').textContent='Tela cheia';}}catch(e){console.warn('Tela cheia indisponível neste navegador.',e);}});
 document.addEventListener('fullscreenchange',()=>{$('homeFullscreenToggle').textContent=document.fullscreenElement?'Sair da tela cheia':'Tela cheia';});
 refreshMusicButton();
@@ -358,7 +363,7 @@ function update(rdt){
  const holding=pointers.size>0,dt=rdt;S.t+=dt;
  if(state==='intro'){S.intro-=rdt;if(S.intro<=0){PX=190;groundSlope=SLOPE;state='play';}return;}
  if(state==='play'&&!S.dead&&!S.ending)S.elapsed+=dt;
- if(state==='play'&&!S.dead&&!S.ending){S.dist+=S.speed*dt;S.levelElapsed+=dt;if(testMode&&S.levelElapsed>=60){S.ending=0.9;}else{if(S.level===5&&!S.level5Boost&&S.levelElapsed>=60){S.level5Boost=true;applyLevelSpeed();}if(S.level<5&&!S.transitionPhase&&S.levelElapsed>=60)beginLevelTransition();advanceTransition(dt);spawnAhead();}}
+ if(state==='play'&&!S.dead&&!S.ending){S.dist+=S.speed*dt;S.levelElapsed+=dt;if(testMode&&S.levelElapsed>=45){S.ending=0.9;}else{if(S.level===5&&!S.level5Boost&&S.levelElapsed>=60){S.level5Boost=true;applyLevelSpeed();}if(S.level<5&&!S.transitionPhase&&S.levelElapsed>=45)beginLevelTransition();advanceTransition(dt);spawnAhead();}}
  let g=S.g;if(P.eremita&&holding&&S.vz<0&&S.z>0&&S.float<1.5){g*=.25;S.float+=rdt;U.eremita+=rdt;}
  if(S.z>0||S.vz>0){S.vz-=g*dt;S.z+=S.vz*dt;if(S.z<=0){S.z=0;S.vz=0;S.float=0;}}
  if(S.flash>0)S.flash-=rdt;if(S.invuln>0)S.invuln-=dt;if(S.face>0)S.face-=rdt;if(S.spin>0)S.spin=Math.max(0,S.spin-rdt);if(S.sacerCooldown>0)S.sacerCooldown=Math.max(0,S.sacerCooldown-dt);if(S.sacerAura>0)S.sacerAura=Math.max(0,S.sacerAura-rdt);
