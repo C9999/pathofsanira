@@ -1704,3 +1704,11 @@ Esta seção prevalece sobre qualquer referência anterior a cinco jogadores, ra
 - `beta.html` foi sincronizada integralmente com `index.html` da versão v1.59.
 - A única diferença intencional entre os arquivos é o sufixo `— Beta` no título da página.
 - As funcionalidades, correções e regras da versão principal permanecem espelhadas na Beta.
+
+
+## Ajuste — níveis de 45 segundos e controles na tiragem (29/11/2026)
+
+- Os níveis 1 a 4 passam a ter **45 segundos de tempo de jogo** antes do início da transição, reduzidos dos 60 segundos anteriores. O cronômetro continua contando em tempo real durante dano e invulnerabilidade.
+- Os níveis de teste 1 a 4 também encerram após 45 segundos. O nível 5 permanece sem limite de duração; o aumento adicional de 10% de velocidade continua sendo aplicado ao completar 60 segundos no nível 5.
+- A tela de tiragem de cartas passa a exibir os controles **Tela cheia** e **Música: ligada/desligada**, sincronizados com os mesmos estados e ações dos controles da tela inicial.
+- As alterações foram espelhadas em `index.html` e `beta.html`; a Beta mantém apenas o sufixo no título. A versão permanece v1.59, sem alteração de numeração solicitada.
