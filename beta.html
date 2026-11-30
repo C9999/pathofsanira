@@ -306,10 +306,7 @@ function refreshMusicButton(){const label='Música: '+(audioOn?'ligada':'desliga
  async function toggleFullscreen(){try{if(!document.fullscreenElement){await document.documentElement.requestFullscreen();}else{await document.exitFullscreen();}}catch(e){console.warn('Tela cheia indisponível neste navegador.',e);}}
  $('homeFullscreenToggle').addEventListener('click',toggleFullscreen);$('drawFullscreenToggle').addEventListener('click',toggleFullscreen);
  document.addEventListener('fullscreenchange',()=>{const label=document.fullscreenElement?'Sair da tela cheia':'Tela cheia';$('homeFullscreenToggle').textContent=label;$('drawFullscreenToggle').textContent=label;});
- refreshMusicButton();});
-$('homeFullscreenToggle').addEventListener('click',async()=>{try{if(!document.fullscreenElement){await document.documentElement.requestFullscreen();$('homeFullscreenToggle').textContent='Sair da tela cheia';}else{await document.exitFullscreen();$('homeFullscreenToggle').textContent='Tela cheia';}}catch(e){console.warn('Tela cheia indisponível neste navegador.',e);}});
-document.addEventListener('fullscreenchange',()=>{$('homeFullscreenToggle').textContent=document.fullscreenElement?'Sair da tela cheia':'Tela cheia';});
-refreshMusicButton();
+ refreshMusicButton();
 function createProceduralMusicTrack(index){
  const configs=[
   {chords:[[50,57,62,66],[43,50,59,62],[47,54,61,64],[45,52,59,62]],scale:[74,76,78,81,83,86],wave:'sine',noise:0,filter:1800,interval:[5200,9000],noteVol:.035,master:.54},
