@@ -1714,3 +1714,11 @@ Esta seção prevalece sobre qualquer referência anterior a cinco jogadores, ra
 - As alterações foram espelhadas em `index.html` e `beta.html`; a Beta mantém apenas o sufixo no título. A versão permanece v1.59, sem alteração de numeração solicitada.
 
 - Os dois controles da tiragem usam os mesmos posicionamentos de canto dos controles da tela inicial: tela cheia no alto à direita e música embaixo à direita.
+
+
+## Correção de inicialização e controles — v1.59 (30/11/2026)
+
+- Removido um fechamento `});` indevido após a inicialização dos controles de música e tela cheia, que provocava erro de sintaxe e impedia a execução do restante do JavaScript.
+- O erro interrompia a inicialização do login Google, o registro dos eventos de tela cheia e o fluxo de início do jogo.
+- Removidos registros duplicados do evento de tela cheia; os botões da tela inicial e da tiragem compartilham a mesma função e atualização de estado.
+- Correção replicada em `index.html` e `beta.html`, mantendo a versão v1.59 e a equivalência funcional entre as páginas.
