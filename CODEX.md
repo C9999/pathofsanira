@@ -1722,3 +1722,10 @@ Esta seção prevalece sobre qualquer referência anterior a cinco jogadores, ra
 - O erro interrompia a inicialização do login Google, o registro dos eventos de tela cheia e o fluxo de início do jogo.
 - Removidos registros duplicados do evento de tela cheia; os botões da tela inicial e da tiragem compartilham a mesma função e atualização de estado.
 - Correção replicada em `index.html` e `beta.html`, mantendo a versão v1.59 e a equivalência funcional entre as páginas.
+
+
+## Torre cumulativa e primeiro pulo automático de O Louco — v1.60 (30/11/2026)
+
+- **A Torre:** ao iniciar uma sessão com a carta, há 1 raio disponível. A cada avanço de nível, é liberado mais 1 raio. Raios não utilizados permanecem acumulados; cada toque no botão ⚡ consome somente 1 raio e limpa os obstáculos visíveis. O botão mantém sua posição no HUD. Quando há apenas 1 raio, mostra somente o ícone; com 2 ou mais, exibe o multiplicador correspondente (x2, x3, x4, x5 etc.). A descrição da carta informa que os raios são cumulativos por nível.
+- **O Louco:** enquanto a carta estiver ativa, o primeiro pulo de cada sessão já aplica automaticamente o impulso do pulo duplo e a animação de giro, sem exigir um segundo toque. Não é necessário alterar a descrição da carta. Os pulos seguintes seguem o comportamento normal da implementação, sem um segundo impulso automático.
+- As regras foram aplicadas em `index.html` e replicadas em `beta.html`; ambas atualizadas para **v1.60**, com a Beta mantendo apenas o sufixo no título.
