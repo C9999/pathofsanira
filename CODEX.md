@@ -1751,3 +1751,11 @@ Esta seção prevalece sobre qualquer referência anterior a cinco jogadores, ra
 - **O Louco:** na primeira utilização do pulo em cada rodada, o efeito do pulo duplo é disparado automaticamente, com impulso ampliado e giro de 360°, sem exigir um segundo toque. Depois desse primeiro salto, volta a regra normal: o primeiro toque inicia o pulo e um segundo toque durante o voo dispara o pulo duplo, uma vez por salto. A disponibilidade do segundo impulso é renovada ao aterrissar.
 - A regra foi aplicada igualmente em index.html e beta.html; ambas atualizadas para **v1.62**, mantendo a equivalência funcional e o sufixo Beta apenas no título.
 - Validar o primeiro salto automático, o segundo salto controlado nos saltos seguintes e a renovação do pulo duplo após aterrissar.
+
+
+## Recarga de vida no nível 4, duração dos níveis e versão em tela — v1.63 (30/11/2026)
+
+- **Entrada no nível 4:** a vida é totalmente restaurada ao valor inicial da rodada (`3` com A Força, `1` sem A Força, mais `1` com A Imperatriz). A restauração não ocorre quando A Morte está ativa ou quando seu renascimento já foi utilizado (`morteGray`).
+- **Duração:** os níveis 1 a 4 passam de 45 para **35 segundos** antes da transição. O modo de teste também encerra níveis selecionados após 35 segundos. O nível 5 continua sem limite no jogo normal e mantém o aumento de velocidade após 60 segundos; o modo de teste do nível 5 também usa o limite de 35 segundos para permitir validar a fase.
+- **Versão visível:** o número no rodapé da tela inicial (`homeVersion`) deve sempre corresponder à versão do título da aba do navegador. Atualizados para **v1.63** em `index.html` e `beta.html` (com sufixo Beta somente no título da aba).
+- As alterações foram replicadas nas duas páginas, mantendo equivalência funcional.
