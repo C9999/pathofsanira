@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>v 1.61 — Path of Sanira — Beta</title>
+<title>v 1.62 — Path of Sanira — Beta</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2225%22 fill=%22%23F28C28%22 stroke=%22%23F9C784%22 stroke-width=%224%22/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -233,7 +233,7 @@ function advanceTransition(dt){if(!S.transitionPhase)return;S.transitionTimer-=d
 function startRun(){
  const has=id=>cards.some(c=>c.id===id);P={};CARDS.forEach(c=>P[c.id]=has(c.id));
  U={forca:0,louco:0,mago:0,sacer:0,imper:0,carro:0,eremita:0,roda:0,morte:0,torre:0,lua:0,sol:0};
- const peak=70,g=1800;S={dist:0,z:0,vz:0,g,v0:Math.sqrt(2*g*peak),air:0,float:0,spin:0,score:0,coins:0,stars:0,flash:0,resolved:0,hits:0,lives:(P.forca?3:1)+(P.imper?1:0),invuln:0,face:0,shield:false,shieldT:0,slowE:2,sacerFalls:2,sacerCooldown:0,sacerAura:0,morteUsed:false,morteGray:false,torreUsed:false,torreCharges:P.torre?1:0,loucoFirstJumpUsed:false,gold:0,bonus:0,ending:0,dead:false,t:0,hudVisible:false,speed:300*(1+(testMode&&testLevel===4?.15:testMode&&testLevel===5?.30:0)+(P.carro?.40:0)),level:testMode?testLevel:1,levelElapsed:0,transitionPhase:null,transitionTimer:0,transitionProgress:0,worldFrom:1,nextObstacleWx:760,nextDreamWx:1120,previousObstacle:'',elapsed:0,level5Boost:false,musicLabelUntil:3};
+ const peak=70,g=1800;S={dist:0,z:0,vz:0,g,v0:Math.sqrt(2*g*peak),air:0,float:0,spin:0,score:0,coins:0,stars:0,flash:0,resolved:0,hits:0,lives:(P.forca?3:1)+(P.imper?1:0),invuln:0,face:0,shield:false,shieldT:0,slowE:2,sacerFalls:2,sacerCooldown:0,sacerAura:0,morteUsed:false,morteGray:false,torreUsed:false,torreCharges:P.torre?1:0,loucoFirstJumpUsed:false,loucoAirJumpUsed:false,gold:0,bonus:0,ending:0,dead:false,t:0,hudVisible:false,speed:300*(1+(testMode&&testLevel===4?.15:testMode&&testLevel===5?.30:0)+(P.carro?.40:0)),level:testMode?testLevel:1,levelElapsed:0,transitionPhase:null,transitionTimer:0,transitionProgress:0,worldFrom:1,nextObstacleWx:760,nextDreamWx:1120,previousObstacle:'',elapsed:0,level5Boost:false,musicLabelUntil:3};
  items=[];groundSlope=0;currentRankId=null;resetMusicDeck();selectNextMusicTrack();$('tb').style.display='none';$('homeControls').style.display='none';$('drawControls').style.display='none';$('menu').classList.add('off');$('draw').classList.add('off');$('end').classList.add('off');PX=W/2;$('powerBtn').style.display='none';state='intro';S.intro=3;last=performance.now();
 }
 function gy(x){return 190+groundSlope*x}
@@ -242,9 +242,19 @@ function jump(){
   if(S.z<=0.01&&S.vz<=0){
     const firstLoucoJump=P.louco&&!S.loucoFirstJumpUsed;
     S.vz=firstLoucoJump?S.v0*1.5:S.v0;
-    if(firstLoucoJump){S.loucoFirstJumpUsed=true;S.spin=0.34;U.louco++;}
+    if(P.louco){
+      S.loucoFirstJumpUsed=true;
+      S.loucoAirJumpUsed=firstLoucoJump;
+      if(firstLoucoJump){S.spin=0.34;U.louco++;}
+    }
     S.air=0;S.float=0;
     if(P.forca)U.forca++;
+  }else if(P.louco&&S.z>0.01&&!S.loucoAirJumpUsed){
+    S.vz=S.v0*1.5;
+    S.loucoAirJumpUsed=true;
+    S.spin=0.34;
+    U.louco++;
+    S.air=0;S.float=0;
   }
 }
 stage.addEventListener('pointerdown',e=>{pointers.add(e.pointerId);if(state==='play')jump();});
