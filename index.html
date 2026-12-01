@@ -72,11 +72,11 @@ button.alt{background:#2E2760;color:#F5EFE0;border:1px solid #6B5FB5}
 #end button{padding:9px 12px;font-size:12px}
 #drawControls{position:absolute;inset:0;pointer-events:none;display:none;z-index:8}
 #drawControls button{position:absolute;pointer-events:auto;padding:8px 12px;font-size:12px}
-#musicToggle,#drawMusicToggle{right:12px;bottom:12px}
+#musicToggle,#drawMusicToggle{right:12px;bottom:12px}#drawRedrawToggle{left:12px;top:12px;display:none;width:36px;height:36px;padding:0;border-radius:50%;font-size:23px;line-height:1}
 #fullscreenToggle,#drawFullscreenToggle{right:12px;top:12px}
 #homeControls{position:absolute;inset:0;pointer-events:none;display:flex;z-index:8}
 #homeControls button{position:absolute;pointer-events:auto;padding:8px 12px;font-size:12px}
-#homeMusicToggle{right:12px;bottom:48px}#homeVersion{position:absolute;right:12px;bottom:12px;color:#CFC8E8;font-size:10px;letter-spacing:.04em;pointer-events:none}#homeRedrawToggle{left:12px;bottom:12px;display:none;width:36px;height:36px;padding:0;border-radius:50%;font-size:23px;line-height:1}#homeRankingToggle{left:58px;bottom:12px;display:none}
+#homeMusicToggle{right:12px;bottom:48px}#homeVersion{position:absolute;right:12px;bottom:12px;color:#CFC8E8;font-size:10px;letter-spacing:.04em;pointer-events:none}#homeRankingToggle{left:12px;bottom:12px;display:none}
 #homeFullscreenToggle{right:12px;top:12px}
 @media(max-width:700px){#end{padding:8px}#end .end-layout{gap:7px}#end .end-panel{padding:9px}#end .stats{gap:5px}#end .stat{padding:6px}#end .stat b{font-size:16px}#end .pu{font-size:10px}#end button{padding:7px 8px;font-size:10px}}
 .stats{display:flex;gap:10px}
@@ -99,9 +99,9 @@ button.alt{background:#2E2760;color:#F5EFE0;border:1px solid #6B5FB5}
 <button id="tb" aria-label="Ativar poder da Torre" title="Ativar poder da Torre"><span>⚡</span><span id="tbCount"></span></button>
 <div id="menu" class="scr"><h1>Path of Sanira</h1><img id="homeSanira" src="assets/sanira/sanira-frente-modular.svg" alt="Sanira flutuando" draggable="false"><p id="loginStatus">Entre com sua conta Google autorizada para jogar e participar do ranking.</p><div id="googleLogin"></div><button id="randomMode" class="off">Tirar a sorte através das cartas</button></div>
 
-<div id="draw" class="scr off"><div id="drawTitleSlot"><h2>Sua tiragem</h2><button id="go" class="off">Começar a meditar</button></div><div id="cards"></div><div id="drawControls"><button id="drawFullscreenToggle" class="alt">Tela cheia</button><button id="drawMusicToggle" class="alt">Música: ligada</button></div></div>
+<div id="draw" class="scr off"><div id="drawTitleSlot"><h2>Sua tiragem</h2><button id="go" class="off">Começar a meditar</button></div><div id="cards"></div><div id="drawControls"><button id="drawRedrawToggle" class="alt" aria-label="Sortear cartas novamente" title="Sortear cartas novamente">⟳</button><button id="drawFullscreenToggle" class="alt">Tela cheia</button><button id="drawMusicToggle" class="alt">Música: ligada</button></div></div>
 <div id="end" class="scr off"></div>
-<div id="homeControls"><button id="homeFullscreenToggle" class="alt">Tela cheia</button><button id="homeMusicToggle" class="alt">Música: ligada</button><button id="homeRedrawToggle" class="alt" aria-label="Sortear cartas novamente" title="Sortear cartas novamente">⟳</button><button id="homeRankingToggle" class="alt">Ranking geral</button><span id="homeVersion">v1.61</span></div>
+<div id="homeControls"><button id="homeFullscreenToggle" class="alt">Tela cheia</button><button id="homeMusicToggle" class="alt">Música: ligada</button><button id="homeRankingToggle" class="alt">Ranking geral</button><span id="homeVersion">v1.61</span></div>
 
 
 
@@ -210,7 +210,7 @@ function showDraw(mode='random'){
   if(mode==='random')cards=drawCards();
   else cards=[...document.querySelectorAll('.custom-power:checked')].map(input=>CARDS.find(c=>c.id===input.value));
   state='draw';
-  $('menu').classList.add('off');$('end').classList.add('off');$('draw').classList.remove('off');$('go').classList.add('off');$('tb').style.display='none';$('homeControls').style.display='none';$('drawControls').style.display='block';
+  $('menu').classList.add('off');$('end').classList.add('off');$('draw').classList.remove('off');$('go').classList.add('off');$('tb').style.display='none';$('homeControls').style.display='none';$('drawControls').style.display='block';$('drawRedrawToggle').style.display=hasPlayedSession?'flex':'none';
   const box=$('cards');box.innerHTML='';
   cards.forEach((c,i)=>{
     const el=document.createElement('div');el.className='card';
@@ -255,7 +255,7 @@ function zap(){if((state!=='play'&&state!=='intro')||!P.torre||S.torreCharges<=0
 $('tb').addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();zap();});
 $('go').onclick=startRun;
 function showMenu(){
-  state='menu';$('menu').classList.remove('off');$('draw').classList.add('off');$('end').classList.add('off');$('homeControls').style.display='flex';$('homeRankingToggle').style.display=hasPlayedSession?'block':'none';$('homeRedrawToggle').style.display=hasPlayedSession?'flex':'none';
+  state='menu';$('menu').classList.remove('off');$('draw').classList.add('off');$('end').classList.add('off');$('homeControls').style.display='flex';$('homeRankingToggle').style.display=hasPlayedSession?'block':'none';
   $('tb').style.display='none';
   $('powerBtn').style.display='none';
 }
@@ -287,7 +287,7 @@ $('homeRankingToggle').onclick=async()=>{
  }catch(error){$('loginStatus').textContent=error.message;}
  finally{button.disabled=false;button.textContent='Ranking geral';}
 };
-$('randomMode').onclick=()=>showDraw('random');$('homeRedrawToggle').onclick=()=>showDraw('random');
+$('randomMode').onclick=()=>showDraw('random');$('drawRedrawToggle').onclick=()=>showDraw('random');
 document.addEventListener('pointerdown',()=>{const openModal=$('rankCardsModal');if(openModal)openModal.remove();});
 
 const MUSIC_TRACKS=[
