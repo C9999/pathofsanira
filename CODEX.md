@@ -1737,3 +1737,10 @@ Esta seção prevalece sobre qualquer referência anterior a cinco jogadores, ra
 - **Tela inicial:** exibe a identificação **v1.61** no canto inferior direito, logo abaixo do controle de música.
 - **Sortear novamente:** novo botão circular com ícone ⟳ no canto inferior esquerdo. Ele só aparece depois que a pessoa conclui sua primeira partida, seguindo a mesma condição de visibilidade do botão de Ranking geral. Ao tocar, inicia uma nova tiragem aleatória.
 - As alterações foram aplicadas em `index.html` e replicadas integralmente em `beta.html`, que mantém apenas o sufixo Beta no título.
+
+
+## Posicionamento do botão de nova tiragem — v1.61 (30/11/2026)
+
+- O ícone **⟳ Sortear cartas novamente** foi removido da tela inicial e movido para o **canto superior esquerdo da tela de tiragem**.
+- O botão permanece oculto antes da primeira rodada concluída e passa a aparecer nas tiragens seguintes, usando exatamente a mesma condição `hasPlayedSession` aplicada ao botão Ranking geral.
+- Ao tocar no ícone, uma nova tiragem aleatória é sorteada. A regra foi aplicada em `index.html` e replicada em `beta.html`; a versão permanece **v1.61**.
