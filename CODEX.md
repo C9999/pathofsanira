@@ -1729,3 +1729,11 @@ Esta seção prevalece sobre qualquer referência anterior a cinco jogadores, ra
 - **A Torre:** ao iniciar uma sessão com a carta, há 1 raio disponível. A cada avanço de nível, é liberado mais 1 raio. Raios não utilizados permanecem acumulados; cada toque no botão ⚡ consome somente 1 raio e limpa os obstáculos visíveis. O botão mantém sua posição no HUD. Quando há apenas 1 raio, mostra somente o ícone; com 2 ou mais, exibe o multiplicador correspondente (x2, x3, x4, x5 etc.). A descrição da carta informa que os raios são cumulativos por nível.
 - **O Louco:** enquanto a carta estiver ativa, em cada salto o primeiro impulso já aplica automaticamente o efeito do pulo duplo e a animação de giro, sem exigir um segundo toque. Não é necessário alterar a descrição da carta. Um segundo toque durante o mesmo salto não dispara outro impulso.
 - As regras foram aplicadas em `index.html` e replicadas em `beta.html`; ambas atualizadas para **v1.60**, com a Beta mantendo apenas o sufixo no título.
+
+
+## Correção do primeiro salto de O Louco e controles da tela inicial — v1.61 (30/11/2026)
+
+- **O Louco:** o impulso duplo automático ocorre somente no primeiro salto da rodada. A partir do segundo salto, o impulso volta ao comportamento normal. O controle é reiniciado ao iniciar cada rodada; não exige dois toques no primeiro salto.
+- **Tela inicial:** exibe a identificação **v1.61** no canto inferior direito, logo abaixo do controle de música.
+- **Sortear novamente:** novo botão circular com ícone ⟳ no canto inferior esquerdo. Ele só aparece depois que a pessoa conclui sua primeira partida, seguindo a mesma condição de visibilidade do botão de Ranking geral. Ao tocar, inicia uma nova tiragem aleatória.
+- As alterações foram aplicadas em `index.html` e replicadas integralmente em `beta.html`, que mantém apenas o sufixo Beta no título.
