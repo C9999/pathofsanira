@@ -205,7 +205,7 @@ A transição, duração e relação desses ambientes com os níveis de dificuld
 
 | Carta | Status no código atual |
 |---|---|
-| O Louco | [x] Pulo duplo implementado. |
+| O Louco | [x] Pulo duplo implementado; primeiro salto da rodada dispara o efeito automaticamente e, nos saltos seguintes, o segundo impulso é acionado por toque durante o voo. |
 | O Mago | [x] Ímã que atrai moedas/estrelas implementado; ajustar a terminologia e o coletável final. |
 | A Sacerdotisa | [ ] O código tem câmera lenta ao segurar o toque; **não corresponde** à nova regra de evitar duas armadilhas. |
 | A Imperatriz | [x] Vida extra implementada na demo; conferir e adaptar ao sistema final de níveis de vida. |
@@ -1744,3 +1744,10 @@ Esta seção prevalece sobre qualquer referência anterior a cinco jogadores, ra
 - O ícone **⟳ Sortear cartas novamente** foi removido da tela inicial e movido para o **canto superior esquerdo da tela de tiragem**.
 - O botão permanece oculto antes da primeira rodada concluída e passa a aparecer nas tiragens seguintes, usando exatamente a mesma condição `hasPlayedSession` aplicada ao botão Ranking geral.
 - Ao tocar no ícone, uma nova tiragem aleatória é sorteada. A regra foi aplicada em `index.html` e replicada em `beta.html`; a versão permanece **v1.61**.
+
+
+## Correção do pulo duplo de O Louco — v1.62 (30/11/2026)
+
+- **O Louco:** na primeira utilização do pulo em cada rodada, o efeito do pulo duplo é disparado automaticamente, com impulso ampliado e giro de 360°, sem exigir um segundo toque. Depois desse primeiro salto, volta a regra normal: o primeiro toque inicia o pulo e um segundo toque durante o voo dispara o pulo duplo, uma vez por salto. A disponibilidade do segundo impulso é renovada ao aterrissar.
+- A regra foi aplicada igualmente em index.html e beta.html; ambas atualizadas para **v1.62**, mantendo a equivalência funcional e o sufixo Beta apenas no título.
+- Validar o primeiro salto automático, o segundo salto controlado nos saltos seguintes e a renovação do pulo duplo após aterrissar.
