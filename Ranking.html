@@ -1,19 +1,73 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>v0.0 — Ranking — Path of Sanira</title><style>
-:root{--bg:#14122B;--panel:#211C45;--panel2:#2E2760;--gold:#E8C46A;--cream:#F5EFE0;--muted:#CFC8E8;--line:#6B5FB5}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font:15px system-ui,sans-serif;padding:28px}
-main{max-width:1100px;margin:auto}h1,h2{font-family:Georgia,serif;font-weight:600}h1{font-size:32px}p,.muted{color:var(--muted)}a,button{color:var(--bg);background:var(--gold);border:0;border-radius:10px;padding:11px 18px;text-decoration:none;font-weight:700;cursor:pointer}
-.back{display:inline-block;margin-bottom:16px;background:var(--panel2);color:var(--cream);border:1px solid var(--line)}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.item{background:var(--panel2);border:1px solid #51478f;border-radius:12px;padding:14px}
-label{display:flex;align-items:center;gap:9px;margin:9px 0;cursor:pointer}input{accent-color:var(--gold);width:17px;height:17px}
-button.secondary{background:var(--panel2);color:var(--cream);border:1px solid var(--line)}
-.pill{display:inline-block;border-radius:20px;padding:4px 9px;background:#3b326d;color:var(--gold);font-size:12px}
-canvas{max-width:100%;background:#A9D8EE;border-radius:12px}
-.card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel2);min-height:160px}
-.card b{display:block;color:var(--gold);font:600 20px Georgia,serif;margin:7px 0}
-.preview{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-#modal{position:fixed;inset:0;background:#080719dd;display:none;align-items:center;justify-content:center;padding:20px}
-#modal .panel{max-width:540px;width:100%;text-align:center}
-@media(max-width:600px){body{padding:16px}h1{font-size:26px}}
-</style></head><body><main><a class="back" href="teste.html">← Central de testes</a><h1>Ranking</h1><p class="muted">v0.0 · Experimento isolado</p><p>Protótipo visual do ranking. Ainda não existe integração com Google Sheets nem persistência online; por enquanto, os dados abaixo são apenas exemplos demonstrativos.</p><div class="panel"><h2>Ranking de pontuação</h2><table style="width:100%;border-collapse:collapse"><thead><tr><th align="left">Posição</th><th align="left">Jogador</th><th align="right">Sonhos</th></tr></thead><tbody><tr><td style="padding:12px;border-top:1px solid #51478f" >1</td><td style="padding:12px;border-top:1px solid #51478f" >Jogador 1</td><td style="padding:12px;border-top:1px solid #51478f" align="right">320</td></tr><tr><td style="padding:12px;border-top:1px solid #51478f" >2</td><td style="padding:12px;border-top:1px solid #51478f" >Jogador 2</td><td style="padding:12px;border-top:1px solid #51478f" align="right">280</td></tr><tr><td style="padding:12px;border-top:1px solid #51478f" >3</td><td style="padding:12px;border-top:1px solid #51478f" >Jogador 3</td><td style="padding:12px;border-top:1px solid #51478f" align="right">240</td></tr><tr><td style="padding:12px;border-top:1px solid #51478f" >4</td><td style="padding:12px;border-top:1px solid #51478f" >Jogador 4</td><td style="padding:12px;border-top:1px solid #51478f" align="right">190</td></tr><tr><td style="padding:12px;border-top:1px solid #51478f" >5</td><td style="padding:12px;border-top:1px solid #51478f" >Jogador 5</td><td style="padding:12px;border-top:1px solid #51478f" align="right">120</td></tr></tbody></table><p class="muted">Valores fictícios para validar o layout.</p></div></main></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v0.1 — Estudo de setas do ranking — Path of Sanira</title>
+<style>
+:root{--bg:#14122B;--panel:#211C45;--panel2:#2E2760;--gold:#E8C46A;--cream:#F5EFE0;--muted:#CFC8E8;--line:#6B5FB5;--green:#55C98A}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font:15px system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px}
+main{max-width:900px;margin:auto}.back{display:inline-block;margin-bottom:16px;padding:9px 13px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);color:var(--cream);text-decoration:none}
+h1,h2{font-family:Georgia,serif;font-weight:600}h1{font-size:30px;margin:8px 0}h2{font-size:20px;margin:0 0 8px}p{color:var(--muted);line-height:1.5}.intro{max-width:720px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0}
+.samples{display:grid;grid-template-columns:1fr;gap:12px}
+.option{background:var(--panel);border:1px solid #51478f;border-radius:13px;padding:14px;cursor:pointer;transition:border-color .15s,background .15s}
+.option.selected{border:2px solid var(--green);padding:13px;background:#29234F}
+.option-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:11px}
+.option-head strong{font-size:15px}.option-head small{color:var(--muted)}
+.select-label{color:var(--gold);font-size:12px;font-weight:700}
+.rank-row{min-height:66px;display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;align-items:center;gap:9px;padding:10px 12px;border-radius:10px;background:var(--panel2);border:1.5px solid transparent}
+.rank-row.current{background:#40366F;border:3px solid var(--green);padding:8.5px 10.5px}
+.rank-num{font-weight:800}.rank-info{min-width:0}.rank-name{font-weight:700}.rank-meta{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.score{font-size:17px;font-weight:800;min-width:32px;text-align:right}
+.actions{display:flex;align-items:center;justify-content:flex-end;gap:5px;min-width:82px}
+.dots{display:flex;align-items:center;gap:4px}.dot{width:14px;height:14px;border-radius:50%;display:block;flex:none}
+.d1{background:#F28C28}.d2{background:#61C58B}.d3{background:#B4D86A}
+.arrow{color:var(--gold);font-size:20px;font-weight:900;line-height:1;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.v2 .arrow{width:25px;height:25px;border-radius:50%;background:#51478F;font-size:17px}
+.v3 .arrow{width:27px;height:27px;border:1px solid #9B8FD1;border-radius:8px;font-size:17px}
+.v4 .arrow{font-size:17px;transform:rotate(90deg)}
+.v5 .arrow{width:22px;height:22px;border-radius:50%;background:var(--gold);color:#34264F;font-size:17px}
+.v6 .arrow{font-size:11px;letter-spacing:.02em;border-bottom:1px solid var(--gold);padding:3px 0}
+.others{opacity:.75}
+#selection{color:var(--green);font-weight:700}
+.note{font-size:12px;color:var(--muted);margin:10px 0 0}
+@media(max-width:520px){body{padding:14px}.panel{padding:11px}.option{padding:10px}.option.selected{padding:9px}.rank-row{grid-template-columns:25px minmax(0,1fr) auto auto;gap:6px;padding:9px 7px}.rank-row.current{padding:7.5px 5.5px}.rank-meta{font-size:10px}.score{font-size:15px}.dot{width:11px;height:11px}.actions{min-width:72px;gap:3px}.arrow{font-size:18px}}
+</style></head>
+<body><main>
+<a class="back" href="teste.html">← Central de testes</a>
+<h1>Estudo de setas do ranking</h1>
+<p class="intro">Compare diferentes maneiras de indicar que as três bolinhas podem ser abertas para consultar as cartas daquela partida. Cada exemplo mostra uma linha do jogador atual e outra de um jogador diferente. Nesta simulação, somente a linha atual tem seta e é clicável.</p>
+<div class="panel"><strong>Como escolher</strong><p style="margin:6px 0 0">Clique em uma das opções para destacá-la. A seleção é apenas visual e não altera o ranking real.</p><p style="margin:8px 0 0">Selecionada: <span id="selection">Nenhuma</span></p></div>
+<div class="samples" id="samples">
+<section class="option v1" data-name="1. Seta simples" tabindex="0" role="button" aria-label="Selecionar seta simples">
+<div class="option-head"><div><strong>1. Seta simples</strong><br><small>Discreta, próxima das bolinhas</small></div><span class="select-label"></span></div>
+<div class="rank-row current"><span class="rank-num">24.</span><div class="rank-info"><div class="rank-name">Carlos</div><div class="rank-meta">00:11 · 02/12/26 · Nível 1</div></div><span class="score">80</span><div class="actions"><span class="arrow">›</span><div class="dots"><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i></div></div></div>
+</section>
+<section class="option v2" data-name="2. Seta em círculo" tabindex="0" role="button" aria-label="Selecionar seta em círculo">
+<div class="option-head"><div><strong>2. Seta em círculo</strong><br><small>Cria uma área de toque mais evidente</small></div><span class="select-label"></span></div>
+<div class="rank-row current"><span class="rank-num">24.</span><div class="rank-info"><div class="rank-name">Carlos</div><div class="rank-meta">00:11 · 02/12/26 · Nível 1</div></div><span class="score">80</span><div class="actions"><span class="arrow">›</span><div class="dots"><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i></div></div></div>
+</section>
+<section class="option v3" data-name="3. Seta contornada" tabindex="0" role="button" aria-label="Selecionar seta contornada">
+<div class="option-head"><div><strong>3. Seta contornada</strong><br><small>Um pequeno botão com borda suave</small></div><span class="select-label"></span></div>
+<div class="rank-row current"><span class="rank-num">24.</span><div class="rank-info"><div class="rank-name">Carlos</div><div class="rank-meta">00:11 · 02/12/26 · Nível 1</div></div><span class="score">80</span><div class="actions"><span class="arrow">›</span><div class="dots"><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i></div></div></div>
+</section>
+<section class="option v4" data-name="4. Seta para baixo" tabindex="0" role="button" aria-label="Selecionar seta para baixo">
+<div class="option-head"><div><strong>4. Seta para baixo</strong><br><small>Sugere expansão ou abertura de detalhes</small></div><span class="select-label"></span></div>
+<div class="rank-row current"><span class="rank-num">24.</span><div class="rank-info"><div class="rank-name">Carlos</div><div class="rank-meta">00:11 · 02/12/26 · Nível 1</div></div><span class="score">80</span><div class="actions"><span class="arrow">›</span><div class="dots"><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i></div></div></div>
+</section>
+<section class="option v5" data-name="5. Botão circular amarelo" tabindex="0" role="button" aria-label="Selecionar botão circular amarelo">
+<div class="option-head"><div><strong>5. Botão circular amarelo</strong><br><small>Mais destaque para a interação</small></div><span class="select-label"></span></div>
+<div class="rank-row current"><span class="rank-num">24.</span><div class="rank-info"><div class="rank-name">Carlos</div><div class="rank-meta">00:11 · 02/12/26 · Nível 1</div></div><span class="score">80</span><div class="actions"><span class="arrow">›</span><div class="dots"><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i></div></div></div>
+</section>
+<section class="option v6" data-name="6. Texto Ver" tabindex="0" role="button" aria-label="Selecionar texto Ver">
+<div class="option-head"><div><strong>6. Texto “Ver”</strong><br><small>Explicita a ação, mas ocupa mais espaço</small></div><span class="select-label"></span></div>
+<div class="rank-row current"><span class="rank-num">24.</span><div class="rank-info"><div class="rank-name">Carlos</div><div class="rank-meta">00:11 · 02/12/26 · Nível 1</div></div><span class="score">80</span><div class="actions"><span class="arrow">Ver</span><div class="dots"><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i></div></div></div>
+</section>
+</div>
+<div class="panel"><h2>Referência: outros jogadores</h2><p>Sem seta e sem ação de abertura, mas com as três bolinhas sempre visíveis.</p><div class="rank-row others"><span class="rank-num">25.</span><div class="rank-info"><div class="rank-name">Carlos</div><div class="rank-meta">00:07 · 30/11/26 · Nível 1</div></div><span class="score">70</span><div class="actions"><div class="dots"><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i></div></div></div></div>
+</main>
+<script>
+const options=[...document.querySelectorAll('.option')],selection=document.getElementById('selection');
+function choose(el){options.forEach(o=>{o.classList.toggle('selected',o===el);o.querySelector('.select-label').textContent=o===el?'Selecionada':''});selection.textContent=el.dataset.name;}
+options.forEach(el=>{el.addEventListener('click',()=>choose(el));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(el)}})});
+</script></body></html>
