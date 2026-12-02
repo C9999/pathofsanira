@@ -1799,3 +1799,10 @@ Esta seção prevalece sobre qualquer referência anterior a cinco jogadores, ra
 - A modal de detalhes exibe a imagem completa do resultado e inclui o botão **Compartilhar imagem**. Em navegadores que suportam compartilhamento de arquivos, abre o compartilhamento nativo; nos demais, baixa a imagem PNG.
 - O fechamento por toque fora da modal foi preservado sem interceptar o toque no botão de compartilhamento.
 - As alterações foram aplicadas tanto em `index.html` quanto em `beta.html`. Títulos e indicadores sincronizados: página principal **v1.67**, Beta **v1.66**.
+
+
+## Correção do ranking — 02/12/2026
+
+- [x] Corrigida a exibição das três bolinhas de cartas em todas as linhas do ranking: os elementos agora têm `display` explícito e dimensões renderizáveis.
+- [x] Mantida a seta de acesso aos detalhes somente na linha da partida do jogador logado, posicionada antes das bolinhas.
+- [x] Correção sincronizada entre `index.html` (v1.68) e `beta.html` (v1.67).
