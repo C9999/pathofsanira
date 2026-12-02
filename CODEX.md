@@ -1780,3 +1780,13 @@ Esta seção prevalece sobre qualquer referência anterior a cinco jogadores, ra
 - `api/partidas.js` grava o texto integral e a fonte (`JSON` ou `IA`) junto com o resultado. A página principal envia a interpretação tradicional do JSON com fonte `JSON`.
 - `api/ranking.js` devolve esses campos para montar a imagem nos detalhes do ranking. Partidas antigas sem interpretação permanecem no ranking e exibem uma mensagem de indisponibilidade ao abrir os detalhes.
 - Alteração da página principal para **v1.65**, com o indicador `homeVersion` sincronizado ao título da aba. A Beta mantém seu próprio fluxo de interpretação; a API compartilhada aceita registros sem esses campos para manter compatibilidade.
+
+
+## Detalhes privados do ranking e identificação no compartilhamento — v1.66 (02/12/2026)
+
+- As três bolinhas das partidas próprias exibem uma seta discreta para indicar que podem ser abertas. Partidas de outras pessoas continuam visíveis no ranking, mas não oferecem controle de abertura.
+- A API marca a propriedade de cada partida usando o e-mail autenticado. O texto da interpretação só é enviado ao navegador do próprio participante; a coluna de fonte permanece exclusivamente na planilha administrativa.
+- A modal de detalhes não exibe se a interpretação veio de JSON ou IA.
+- A imagem compartilhada identifica a pontuação com o texto “Pontos feitos por [nome do jogador]:”.
+- A alteração visual e a regra de acesso foram espelhadas na Beta. Página principal v1.66 e Beta v1.65, com seus indicadores de tela inicial sincronizados aos títulos.
+- O preenchimento retroativo da coluna N com interpretações JSON das partidas existentes depende de uma execução administrativa autorizada; não deve ser acionado por contas comuns de jogadores.
