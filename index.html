@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>v 1.64 — Path of Sanira</title>
+<title>v 1.65 — Path of Sanira</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2225%22 fill=%22%23F28C28%22 stroke=%22%23F9C784%22 stroke-width=%224%22/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -67,7 +67,7 @@ button.alt{background:#2E2760;color:#F5EFE0;border:1px solid #6B5FB5}
 #end .rank-dots{display:flex;gap:3px;justify-content:flex-end}
 #end .rank-dots .dot{width:9px;height:9px}
 #end .rank-dots-trigger{display:flex;align-items:center;justify-content:flex-end;gap:3px;background:transparent;border:0;padding:5px;min-width:36px;cursor:pointer}#end .rank-dots-trigger:focus-visible{outline:2px solid #E8C46A;outline-offset:2px;border-radius:8px}
-#end .rank-cards-modal{position:absolute;inset:0;z-index:30;display:grid;place-items:center;padding:12px;background:rgba(13,11,31,.62);cursor:pointer}#end .rank-cards-modal-panel{width:min(82%,330px);padding:16px 18px;border:1px solid #8B80C8;border-radius:14px;background:#211C45;box-shadow:0 12px 35px rgba(0,0,0,.35);text-align:center;cursor:pointer}#end .rank-cards-modal-panel h3{margin:0 0 12px;font:600 16px Georgia,serif;color:#F5EFE0}#end .rank-cards-modal-panel ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}#end .rank-cards-modal-panel li{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;background:#2E2760;color:#F5EFE0;font-size:13px;text-align:left}#end .rank-cards-modal-panel li .dot{width:12px;height:12px;flex:0 0 12px}
+#end .rank-cards-modal{position:absolute;inset:0;z-index:30;display:grid;place-items:center;padding:12px;background:rgba(13,11,31,.62);cursor:pointer}#end .rank-cards-modal-panel{width:min(92%,700px);max-height:94%;overflow:auto;padding:12px;border:1px solid #8B80C8;border-radius:14px;background:#211C45;box-shadow:0 12px 35px rgba(0,0,0,.35);text-align:center;cursor:default}#end .rank-cards-modal-panel h3{margin:0 0 8px;font:600 16px Georgia,serif;color:#F5EFE0}#end .rank-cards-modal-image{display:block;width:100%;height:auto;max-height:76vh;object-fit:contain;border-radius:8px}#end .rank-cards-modal-source{margin:8px 0 0;color:#CFC8E8;font-size:11px}#end .rank-cards-modal-status{padding:30px 10px;color:#F5EFE0;font-size:13px}
 #end .end-actions{display:flex;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px}
 #end button{padding:9px 12px;font-size:12px}
 #drawControls{position:absolute;inset:0;pointer-events:none;display:none;z-index:8}
@@ -101,7 +101,7 @@ button.alt{background:#2E2760;color:#F5EFE0;border:1px solid #6B5FB5}
 
 <div id="draw" class="scr off"><div id="drawTitleSlot"><h2>Sua tiragem</h2><button id="go" class="off">Começar a meditar</button></div><div id="cards"></div><div id="drawControls"><button id="drawRedrawToggle" class="alt" aria-label="Sortear cartas novamente" title="Sortear cartas novamente">⟳</button><button id="drawFullscreenToggle" class="alt">Tela cheia</button><button id="drawMusicToggle" class="alt">Música: ligada</button></div></div>
 <div id="end" class="scr off"></div>
-<div id="homeControls"><button id="homeFullscreenToggle" class="alt">Tela cheia</button><button id="homeMusicToggle" class="alt">Música: ligada</button><button id="homeRankingToggle" class="alt">Ranking geral</button><span id="homeVersion">v1.64</span></div>
+<div id="homeControls"><button id="homeFullscreenToggle" class="alt">Tela cheia</button><button id="homeMusicToggle" class="alt">Música: ligada</button><button id="homeRankingToggle" class="alt">Ranking geral</button><span id="homeVersion">v1.65</span></div>
 
 
 
@@ -281,7 +281,30 @@ function setupRankingTabs(root){
 }
 function bindRankingCardModals(root,general,secret){
  const fallback={'#5FCFE0':'O Louco','#A78BDB':'O Mago','#6CC38A':'A Sacerdotisa','#F28FB1':'A Imperatriz','#3FBFA8':'O Carro','#F28C28':'A Força','#5B8DEF':'O Eremita','#B5D96B':'A Roda da Fortuna','#D95FD0':'A Morte','#E8604C':'A Torre','#E6E9F0':'A Lua','#F3C74F':'O Sol'};
- root.querySelectorAll('.rank-dots-trigger').forEach(trigger=>trigger.addEventListener('click',event=>{event.stopPropagation();const source=trigger.dataset.rankingKind==='secret'?secret:general;const entry=source[Number(trigger.dataset.rankIndex)];if(!entry)return;const colors=(entry.cards||[]).slice(0,3),names=(entry.cardNames||[]).slice(0,3);const items=Array.from({length:3},(_,index)=>{const color=colors[index]||'#8B80C8';return '<li><span class="dot" style="background:'+escapeRankingHtml(color)+'"></span><span>'+escapeRankingHtml(names[index]||fallback[color]||'Carta não identificada')+'</span></li>';}).join('');const modal=document.createElement('div');modal.id='rankCardsModal';modal.className='rank-cards-modal';modal.innerHTML='<div class="rank-cards-modal-panel"><h3>Cartas utilizadas</h3><ul>'+items+'</ul></div>';root.appendChild(modal);modal.addEventListener('click',()=>modal.remove());}));
+ root.querySelectorAll('.rank-dots-trigger').forEach(trigger=>trigger.addEventListener('click',async event=>{
+  event.stopPropagation();
+  const source=trigger.dataset.rankingKind==='secret'?secret:general;
+  const entry=source[Number(trigger.dataset.rankIndex)];
+  if(!entry)return;
+  const interpretation=String(entry.interpretation||'').trim();
+  const modal=document.createElement('div');
+  modal.id='rankCardsModal';modal.className='rank-cards-modal';
+  const sourceLabel=String(entry.interpretationSource||'').toUpperCase();
+  modal.innerHTML='<div class="rank-cards-modal-panel"><h3>Resultado da meditação</h3><div class="rank-cards-modal-status">Preparando imagem...</div></div>';
+  root.appendChild(modal);
+  const close=()=>{if(modal._imageUrl)URL.revokeObjectURL(modal._imageUrl);modal.remove();};
+  modal.addEventListener('click',event=>{if(event.target===modal)close();});
+  try{
+   if(!interpretation)throw new Error('Este resultado é anterior ao registro das interpretações.');
+   const colors=(entry.cards||[]).slice(0,3),names=(entry.cardNames||[]).slice(0,3);
+   const imageCards=Array.from({length:3},(_,index)=>{const color=colors[index]||'#8B80C8';return {cor:color,nome:names[index]||fallback[color]||'Carta não identificada'};});
+   const rankPosition=Number(trigger.dataset.rankIndex)+1;
+   const blob=await createShareImage({score:Number(entry.score)||0,elapsedMs:Number(entry.elapsedMs)||0,rankPosition,level:Number(entry.level)||1,cards:imageCards,won:true,interpretation});
+   if(!modal.isConnected)return;
+   const imageUrl=URL.createObjectURL(blob);modal._imageUrl=imageUrl;
+   modal.querySelector('.rank-cards-modal-panel').innerHTML='<h3>Resultado da meditação</h3><img class="rank-cards-modal-image" src="'+imageUrl+'" alt="Imagem do resultado de Path of Sanira"><p class="rank-cards-modal-source">Interpretação: '+escapeRankingHtml(sourceLabel||'não informada')+'</p>';
+  }catch(error){const status=modal.querySelector('.rank-cards-modal-status');if(status)status.textContent=error.message||'Não foi possível montar a imagem deste resultado.';}
+ }));
 }
 $('homeRankingToggle').onclick=async()=>{
  const button=$('homeRankingToggle');button.disabled=true;button.textContent='Carregando...';
@@ -298,7 +321,7 @@ $('homeRankingToggle').onclick=async()=>{
  finally{button.disabled=false;button.textContent='Ranking geral';}
 };
 $('randomMode').onclick=()=>showDraw('random');$('drawRedrawToggle').onclick=()=>showDraw('random');
-document.addEventListener('pointerdown',()=>{const openModal=$('rankCardsModal');if(openModal)openModal.remove();});
+document.addEventListener('pointerdown',event=>{const openModal=$('rankCardsModal');if(openModal&&event.target===openModal){if(openModal._imageUrl)URL.revokeObjectURL(openModal._imageUrl);openModal.remove();}});
 
 const MUSIC_TRACKS=[
 {name:'Serenidade original',wave:'sine',voices:[[220,.075],[329.63,.042],[440,.026],[110,.035]],rate:.055,depth:.18,master:.65},
@@ -481,13 +504,6 @@ async function finish(){
  currentRankId=entry.id;
  const powers=cards.map(c=>'<div class="pu"><span class="dot" style="background:'+c.cor+'"></span><div><b>'+c.nome+'</b><small>'+c.desc+'</small></div></div>').join('');
  let ranking=[],rankingSecret=[],saveMessage='Resultado ainda não enviado.';
- try{
-  if(!googleCredential)throw new Error('Entre com sua conta Google para registrar a partida.');
-  await apiRequest('/api/partidas',{method:'POST',body:JSON.stringify({credential:googleCredential,partida:entry})});
-  saveMessage='Partida registrada no ranking online.';
-  const result=await apiRequest('/api/ranking',{headers:{Authorization:'Bearer '+googleCredential}});
-  ranking=result.partidas||[];rankingSecret=result.rankingSecreto||[];
- }catch(error){saveMessage=error.message;}
 
  let tarotData=null;
  try{const response=await fetch('data/interpretacoes-tarot.json',{cache:'no-store'});if(!response.ok)throw new Error('Não foi possível carregar as interpretações.');tarotData=await response.json();}catch(error){console.error(error);}
@@ -499,6 +515,16 @@ async function finish(){
   'As cartas sugerem uma passagem que pede equilíbrio entre intenção e realidade. Nem tudo está definido; suas escolhas ainda podem influenciar o caminho.'
  ];
  const interpretation=options[Math.floor(Math.random()*options.length)];
+ const interpretationSource='JSON';
+ entry.interpretation=interpretation;
+ entry.interpretationSource=interpretationSource;
+ try{
+  if(!googleCredential)throw new Error('Entre com sua conta Google para registrar a partida.');
+  await apiRequest('/api/partidas',{method:'POST',body:JSON.stringify({credential:googleCredential,partida:entry})});
+  saveMessage='Partida registrada no ranking online.';
+  const result=await apiRequest('/api/ranking',{headers:{Authorization:'Bearer '+googleCredential}});
+  ranking=result.partidas||[];rankingSecret=result.rankingSecreto||[];
+ }catch(error){saveMessage=error.message;}
  const tarotDots=cards.map(c=>'<span class="tarot-card-pill"><span class="dot" style="background:'+c.cor+'"></span>'+c.nome+'</span>').join('');
  $('end').innerHTML='<div id="tarotInterpretation"><h2>Interpretação da sua tiragem</h2><div class="tarot-result-dots">'+tarotDots+'</div><p>'+interpretation+'</p><button id="continueToRanking">Continuar</button></div>';
  $('end').classList.remove('off');$('powerBtn').style.display='none';
