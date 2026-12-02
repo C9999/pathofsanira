@@ -115,7 +115,7 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ error: 'Os dados da partida são inválidos.' });
     }
 
-    const headerData = await sheetsRequest('partidas!A1:M1');
+    const headerData = await sheetsRequest('partidas!A1:O1');
     const headers = headerData.values?.[0] || [];
     if (!headers[10] || !headers[11] || !headers[12]) {
       await sheetsRequest('partidas!K1:M1', {
@@ -123,8 +123,20 @@ module.exports = async function handler(req, res) {
         body: { values: [['Carta 1', 'Carta 2', 'Carta 3']] }
       });
     }
+    if (!headers[13] || !headers[14]) {
+      await sheetsRequest('partidas!N1:O1', {
+        method: 'PUT',
+        body: { values: [['Interpretação', 'Fonte']] }
+      });
+    }
 
-    const existing = await sheetsRequest('partidas!A:M');
+    const interpretation = String(partida.interpretation || '').trim();
+    const interpretationSource = String(partida.interpretationSource || '').trim().toUpperCase();
+    if (interpretation.length > 3000 || (interpretationSource && !['JSON', 'IA'].includes(interpretationSource)) || (interpretation && !interpretationSource)) {
+      return res.status(400).json({ error: 'A interpretação ou sua fonte são inválidas.' });
+    }
+
+    const existing = await sheetsRequest('partidas!A:O');
     const rows = existing.values || [];
     if (rows.slice(1).some(row => String(row[0] || '') === id)) {
       return res.status(200).json({ saved: true, duplicate: true });
@@ -164,9 +176,11 @@ module.exports = async function handler(req, res) {
       level,
       dreams,
       JSON.stringify(cards),
-      ...namesFromColors(cardColors)
+      ...namesFromColors(cardColors),
+      interpretation,
+      interpretationSource
     ]];
-    const appendResult = await sheetsRequest('partidas!A:M', {
+    const appendResult = await sheetsRequest('partidas!A:O', {
       method: 'POST',
       append: true,
       body: { values }
