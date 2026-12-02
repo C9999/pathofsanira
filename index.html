@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>v 1.66 — Path of Sanira</title>
+<title>v 1.67 — Path of Sanira</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2225%22 fill=%22%23F28C28%22 stroke=%22%23F9C784%22 stroke-width=%224%22/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -67,7 +67,7 @@ button.alt{background:#2E2760;color:#F5EFE0;border:1px solid #6B5FB5}
 #end .rank-dots{display:flex;gap:3px;justify-content:flex-end}
 #end .rank-dots .dot{width:9px;height:9px}
 #end .rank-dots-trigger{display:flex;align-items:center;justify-content:flex-end;gap:3px;background:transparent;border:0;padding:5px;min-width:36px;cursor:pointer}#end .rank-dots-trigger:focus-visible{outline:2px solid #E8C46A;outline-offset:2px;border-radius:8px}#end .rank-dots-hint{font-size:13px;color:#E8C46A;margin-left:3px;line-height:1}
-#end .rank-cards-modal{position:absolute;inset:0;z-index:30;display:grid;place-items:center;padding:12px;background:rgba(13,11,31,.62);cursor:pointer}#end .rank-cards-modal-panel{width:min(92%,700px);max-height:94%;overflow:auto;padding:12px;border:1px solid #8B80C8;border-radius:14px;background:#211C45;box-shadow:0 12px 35px rgba(0,0,0,.35);text-align:center;cursor:default}#end .rank-cards-modal-panel h3{margin:0 0 8px;font:600 16px Georgia,serif;color:#F5EFE0}#end .rank-cards-modal-image{display:block;width:100%;height:auto;max-height:76vh;object-fit:contain;border-radius:8px}#end .rank-cards-modal-source{margin:8px 0 0;color:#CFC8E8;font-size:11px}#end .rank-cards-modal-status{padding:30px 10px;color:#F5EFE0;font-size:13px}
+#end .rank-cards-modal{position:absolute;inset:0;z-index:30;display:grid;place-items:center;padding:12px;background:rgba(13,11,31,.72);cursor:pointer}#end .rank-cards-modal-panel{width:min(92%,700px);max-height:94%;overflow:auto;padding:12px;border:1px solid #8B80C8;border-radius:14px;background:#211C45;box-shadow:0 12px 35px rgba(0,0,0,.35);text-align:center;cursor:default}#end .rank-cards-modal-panel h3{margin:0 0 8px;font:600 16px Georgia,serif;color:#F5EFE0}#end .rank-cards-modal-image{display:block;width:100%;height:auto;max-height:68vh;object-fit:contain;border-radius:8px}#end .rank-cards-modal-actions{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:10px}#end .rank-cards-modal-actions button{min-width:170px;background:#F3C74F;color:#34264F;border-color:#FFE08A;font-weight:700}#end .rank-cards-modal-status{min-height:14px;color:#CFC8E8;font-size:11px}
 #end .end-actions{display:flex;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px}
 #end button{padding:9px 12px;font-size:12px}
 #drawControls{position:absolute;inset:0;pointer-events:none;display:none;z-index:8}
@@ -101,7 +101,7 @@ button.alt{background:#2E2760;color:#F5EFE0;border:1px solid #6B5FB5}
 
 <div id="draw" class="scr off"><div id="drawTitleSlot"><h2>Sua tiragem</h2><button id="go" class="off">Começar a meditar</button></div><div id="cards"></div><div id="drawControls"><button id="drawRedrawToggle" class="alt" aria-label="Sortear cartas novamente" title="Sortear cartas novamente">⟳</button><button id="drawFullscreenToggle" class="alt">Tela cheia</button><button id="drawMusicToggle" class="alt">Música: ligada</button></div></div>
 <div id="end" class="scr off"></div>
-<div id="homeControls"><button id="homeFullscreenToggle" class="alt">Tela cheia</button><button id="homeMusicToggle" class="alt">Música: ligada</button><button id="homeRankingToggle" class="alt">Ranking geral</button><span id="homeVersion">v1.66</span></div>
+<div id="homeControls"><button id="homeFullscreenToggle" class="alt">Tela cheia</button><button id="homeMusicToggle" class="alt">Música: ligada</button><button id="homeRankingToggle" class="alt">Ranking geral</button><span id="homeVersion">v1.67</span></div>
 
 
 
@@ -271,7 +271,15 @@ function showMenu(){
 }
 function escapeRankingHtml(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 function renderRankingRows(list,currentId=null,includeShare=false,kind='general'){
- return list.map((r,i)=>{const isCurrent=r.id===currentId;const podium=i===0?' podium-gold':i===1?' podium-silver':i===2?' podium-bronze':'';const dots=(r.cards||[]).map(color=>'<span class="dot" style="background:'+escapeRankingHtml(color)+'"></span>').join('');const action=r.isOwn?'<button type="button" class="rank-dots-trigger rank-current-dots rank-dots" data-rank-index="'+i+'" data-ranking-kind="'+kind+'" aria-label="Abrir detalhes da sua partida"><span class="rank-dots-group">'+dots+'</span><span class="rank-dots-hint" aria-hidden="true">›</span></button>':'<div class="rank-current-dots rank-dots" aria-label="Cartas da partida">'+dots+'</div>';return '<div class="rank-row'+podium+(isCurrent?' current':'')+'" data-rank-index="'+i+'"><b>'+(i+1)+'.</b><div class="rank-name"><b>'+escapeRankingHtml(r.name||'Jogadora')+'</b><div class="rank-meta"><span>'+formatTime(r.elapsedMs)+' · '+formatDate(r.createdAt)+' · Nível '+r.level+'</span>'+(isCurrent&&includeShare?'<button id="shareResult" class="rank-current-share">Compartilhar</button>':'')+'</div></div><div style="text-align:right"><b>'+Number(r.score||0).toLocaleString('pt-BR')+'</b></div>'+action+'</div>';}).join('');
+ return list.map((r,i)=>{
+  const isCurrent=r.id===currentId;
+  const podium=i===0?' podium-gold':i===1?' podium-silver':i===2?' podium-bronze':'';
+  const dots=Array.from({length:3},(_,index)=>{const color=(r.cards||[])[index]||'#8B80C8';return '<span class="dot" style="background:'+escapeRankingHtml(color)+'"></span>';}).join('');
+  const action=r.isOwn
+   ?'<button type="button" class="rank-dots-trigger rank-current-dots rank-dots" data-rank-index="'+i+'" data-ranking-kind="'+kind+'" aria-label="Abrir detalhes da sua partida"><span class="rank-dots-hint" aria-hidden="true">›</span><span class="rank-dots-group">'+dots+'</span></button>'
+   :'<div class="rank-current-dots rank-dots" aria-label="Cartas da partida"><span class="rank-dots-group">'+dots+'</span></div>';
+  return '<div class="rank-row'+podium+(isCurrent?' current':'')+'" data-rank-index="'+i+'"><b>'+(i+1)+'.</b><div class="rank-name"><b>'+escapeRankingHtml(r.name||'Jogadora')+'</b><div class="rank-meta"><span>'+formatTime(r.elapsedMs)+' · '+formatDate(r.createdAt)+' · Nível '+r.level+'</span>'+(isCurrent&&includeShare?'<button id="shareResult" class="rank-current-share">Compartilhar</button>':'')+'</div></div><div style="text-align:right"><b>'+Number(r.score||0).toLocaleString('pt-BR')+'</b></div>'+action+'</div>';
+ }).join('');
 }
 function rankingTabsMarkup(general,secret,active,secretEnabled){
  return '<div class="ranking-tabs"><button type="button" class="ranking-tab'+(active==='general'?' active':'')+'" data-ranking-tab="general">Ranking geral</button><button type="button" class="ranking-tab'+(active==='secret'?' active':'')+'" data-ranking-tab="secret"'+(secretEnabled?'':' disabled')+'>Ranking secreto</button></div><div id="rankingGeneralView" class="ranking-view'+(active==='general'?'':' off')+'"><div class="ranking">'+(general||'<p>Nenhum resultado registrado.</p>')+'</div></div><div id="rankingSecretView" class="ranking-view'+(active==='secret'?'':' off')+'"><div class="ranking">'+(secret||'<p>Nenhum resultado registrado.</p>')+'</div></div>';
@@ -301,7 +309,23 @@ function bindRankingCardModals(root,general,secret){
    const blob=await createShareImage({score:Number(entry.score)||0,elapsedMs:Number(entry.elapsedMs)||0,rankPosition,level:Number(entry.level)||1,cards:imageCards,won:true,interpretation,playerName:entry.name||'Jogadora'});
    if(!modal.isConnected)return;
    const imageUrl=URL.createObjectURL(blob);modal._imageUrl=imageUrl;
-   modal.querySelector('.rank-cards-modal-panel').innerHTML='<h3>Resultado da meditação</h3><img class="rank-cards-modal-image" src="'+imageUrl+'" alt="Imagem do resultado de Path of Sanira">';
+   modal.querySelector('.rank-cards-modal-panel').innerHTML='<h3>Resultado da meditação</h3><img class="rank-cards-modal-image" src="'+imageUrl+'" alt="Imagem do resultado de Path of Sanira"><div class="rank-cards-modal-actions"><button type="button" class="rank-cards-modal-share">Compartilhar imagem</button><small class="rank-cards-modal-status" aria-live="polite"></small></div>';
+   const shareButton=modal.querySelector('.rank-cards-modal-share'),status=modal.querySelector('.rank-cards-modal-status');
+   shareButton.addEventListener('click',async()=>{
+    shareButton.disabled=true;shareButton.textContent='Preparando...';
+    try{
+     const file=new File([blob],'path-of-sanira-resultado.png',{type:'image/png'});
+     const shareText='Path of Sanira · '+Number(entry.score||0).toLocaleString('pt-BR')+' pontos · '+rankPosition+'º no ranking · Nível '+Number(entry.level||1);
+     if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:'Resultado de Path of Sanira',text:shareText});
+      status.textContent='Imagem compartilhada.';
+     }else{
+      const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='path-of-sanira-resultado.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+      status.textContent='Imagem salva no aparelho.';
+     }
+    }catch(error){if(error.name!=='AbortError')status.textContent='Não foi possível compartilhar: '+error.message;}
+    finally{shareButton.disabled=false;shareButton.textContent='Compartilhar imagem';}
+   });
   }catch(error){const status=modal.querySelector('.rank-cards-modal-status');if(status)status.textContent=error.message||'Não foi possível montar a imagem deste resultado.';}
  }));
 }
@@ -320,7 +344,7 @@ $('homeRankingToggle').onclick=async()=>{
  finally{button.disabled=false;button.textContent='Ranking geral';}
 };
 $('randomMode').onclick=()=>showDraw('random');$('drawRedrawToggle').onclick=()=>showDraw('random');
-document.addEventListener('pointerdown',event=>{const openModal=$('rankCardsModal');if(openModal&&event.target===openModal){if(openModal._imageUrl)URL.revokeObjectURL(openModal._imageUrl);openModal.remove();}});
+document.addEventListener('pointerdown',event=>{const openModal=$('rankCardsModal');if(openModal&&!event.target.closest('.rank-cards-modal-panel')){if(openModal._imageUrl)URL.revokeObjectURL(openModal._imageUrl);openModal.remove();}});
 
 const MUSIC_TRACKS=[
 {name:'Serenidade original',wave:'sine',voices:[[220,.075],[329.63,.042],[440,.026],[110,.035]],rate:.055,depth:.18,master:.65},

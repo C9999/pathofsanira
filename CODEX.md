@@ -1790,3 +1790,12 @@ Esta seção prevalece sobre qualquer referência anterior a cinco jogadores, ra
 - A imagem compartilhada identifica a pontuação com o texto “Pontos feitos por [nome do jogador]:”.
 - A alteração visual e a regra de acesso foram espelhadas na Beta. Página principal v1.66 e Beta v1.65, com seus indicadores de tela inicial sincronizados aos títulos.
 - O preenchimento retroativo da coluna N com interpretações JSON das partidas existentes depende de uma execução administrativa autorizada; não deve ser acionado por contas comuns de jogadores.
+
+
+## Ranking — bolinhas permanentes, seta privada e compartilhamento da imagem — v1.67 / Beta v1.66 (02/12/2026)
+
+- As três bolinhas das cartas são exibidas em todas as partidas do ranking. Se algum registro antigo não tiver as três cores, as posições ausentes usam um tom neutro para preservar o espaço visual.
+- A seta discreta **›** fica à esquerda das bolinhas e aparece somente nas partidas da pessoa autenticada. Apenas essas bolinhas são controles clicáveis; as partidas de outras pessoas continuam exibindo as cartas sem permitir abrir detalhes.
+- A modal de detalhes exibe a imagem completa do resultado e inclui o botão **Compartilhar imagem**. Em navegadores que suportam compartilhamento de arquivos, abre o compartilhamento nativo; nos demais, baixa a imagem PNG.
+- O fechamento por toque fora da modal foi preservado sem interceptar o toque no botão de compartilhamento.
+- As alterações foram aplicadas tanto em `index.html` quanto em `beta.html`. Títulos e indicadores sincronizados: página principal **v1.67**, Beta **v1.66**.
