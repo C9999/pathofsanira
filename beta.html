@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>v 1.63 — Path of Sanira — Beta</title>
+<title>v 1.64 — Path of Sanira — Beta</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2225%22 fill=%22%23F28C28%22 stroke=%22%23F9C784%22 stroke-width=%224%22/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -101,7 +101,7 @@ button.alt{background:#2E2760;color:#F5EFE0;border:1px solid #6B5FB5}
 
 <div id="draw" class="scr off"><div id="drawTitleSlot"><h2>Sua tiragem</h2><button id="go" class="off">Começar a meditar</button></div><div id="cards"></div><div id="drawControls"><button id="drawRedrawToggle" class="alt" aria-label="Sortear cartas novamente" title="Sortear cartas novamente">⟳</button><button id="drawFullscreenToggle" class="alt">Tela cheia</button><button id="drawMusicToggle" class="alt">Música: ligada</button></div></div>
 <div id="end" class="scr off"></div>
-<div id="homeControls"><button id="homeFullscreenToggle" class="alt">Tela cheia</button><button id="homeMusicToggle" class="alt">Música: ligada</button><button id="homeRankingToggle" class="alt">Ranking geral</button><span id="homeVersion">v1.63</span></div>
+<div id="homeControls"><button id="homeFullscreenToggle" class="alt">Tela cheia</button><button id="homeMusicToggle" class="alt">Música: ligada</button><button id="homeRankingToggle" class="alt">Ranking geral</button><span id="homeVersion">v1.64</span></div>
 
 
 
@@ -480,15 +480,8 @@ async function finish(){
  const won=!S.dead,elapsedMs=Math.round((S.elapsed||0)*1000),entry={id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(36).slice(2)),score:Math.round(S.score),elapsedMs,level:S.level,dreams:Math.round((S.stars||0)*10),cards:cards.map(c=>c.cor)};
  currentRankId=entry.id;
  const powers=cards.map(c=>'<div class="pu"><span class="dot" style="background:'+c.cor+'"></span><div><b>'+c.nome+'</b><small>'+c.desc+'</small></div></div>').join('');
- let ranking=[],rankingSecret=[],saveMessage='Resultado ainda não enviado.';
- try{
-  if(!googleCredential)throw new Error('Entre com sua conta Google para registrar a partida.');
-  await apiRequest('/api/partidas',{method:'POST',body:JSON.stringify({credential:googleCredential,partida:entry})});
-  saveMessage='Partida registrada no ranking online.';
-  const result=await apiRequest('/api/ranking',{headers:{Authorization:'Bearer '+googleCredential}});
-  ranking=result.partidas||[];rankingSecret=result.rankingSecreto||[];
- }catch(error){saveMessage=error.message;}
-
+ $('end').innerHTML='<div id="tarotInterpretation"><h2>Meditação interrompida</h2><p id="interpretationStatus">Conectando-se à leitura das cartas...</p></div>';
+ $('end').classList.remove('off');$('powerBtn').style.display='none';
  let tarotData=null;
  try{const response=await fetch('data/interpretacoes-tarot.json',{cache:'no-store'});if(!response.ok)throw new Error('Não foi possível carregar as interpretações.');tarotData=await response.json();}catch(error){console.error(error);}
  const ordemCartas=Object.keys(tarotData?.cartas||{});
@@ -498,10 +491,29 @@ async function finish(){
   'O momento pode combinar abertura e incerteza. Reúna informações, respeite seus limites e permita que a compreensão amadureça antes de decidir.',
   'As cartas sugerem uma passagem que pede equilíbrio entre intenção e realidade. Nem tudo está definido; suas escolhas ainda podem influenciar o caminho.'
  ];
- const interpretation=options[Math.floor(Math.random()*options.length)];
+ let interpretation=options[Math.floor(Math.random()*options.length)];
+ let interpretationSource='json';
+ try{
+  if(!googleCredential)throw new Error('Sessão Google indisponível.');
+  const generated=await apiRequest('/api/interpretacao',{method:'POST',body:JSON.stringify({
+   credential:googleCredential,
+   cards:cards.map(card=>({id:card.id,name:card.nome,description:card.desc||''})),
+   references:options
+  })});
+  if(typeof generated.interpretation==='string'&&generated.interpretation.trim()){
+   interpretation=generated.interpretation.trim();interpretationSource='ia';
+  }
+ }catch(error){console.warn('Interpretação por IA indisponível; usando JSON.',error);}
+ let ranking=[],rankingSecret=[],saveMessage='Resultado ainda não enviado.';
+ try{
+  if(!googleCredential)throw new Error('Entre com sua conta Google para registrar a partida.');
+  await apiRequest('/api/partidas',{method:'POST',body:JSON.stringify({credential:googleCredential,partida:entry})});
+  saveMessage='Partida registrada no ranking online.';
+  const result=await apiRequest('/api/ranking',{headers:{Authorization:'Bearer '+googleCredential}});
+  ranking=result.partidas||[];rankingSecret=result.rankingSecreto||[];
+ }catch(error){saveMessage=error.message;}
  const tarotDots=cards.map(c=>'<span class="tarot-card-pill"><span class="dot" style="background:'+c.cor+'"></span>'+c.nome+'</span>').join('');
- $('end').innerHTML='<div id="tarotInterpretation"><h2>Interpretação da sua tiragem</h2><div class="tarot-result-dots">'+tarotDots+'</div><p>'+interpretation+'</p><button id="continueToRanking">Continuar</button></div>';
- $('end').classList.remove('off');$('powerBtn').style.display='none';
+ $('end').innerHTML='<div id="tarotInterpretation"><h2>Interpretação da sua tiragem</h2><div class="tarot-result-dots">'+tarotDots+'</div><p>'+escapeRankingHtml(interpretation)+'</p><button id="continueToRanking">Continuar</button></div>';
  const showRanking=()=>{
   const general=ranking,secret=rankingSecret;
   const secretEnabled=!cards.some(card=>card.id==='forca'),active=secretEnabled?'secret':'general';
