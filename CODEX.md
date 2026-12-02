@@ -1820,3 +1820,15 @@ Esta seção prevalece sobre qualquer referência anterior a cinco jogadores, ra
 - [x] Aplicada a opção 3 do estudo visual: seta `›` dentro de um pequeno botão quadrado com cantos arredondados e borda suave lilás.
 - [x] Mantida a seta apenas nas partidas do jogador logado, antes das três bolinhas; as bolinhas continuam visíveis para todas as partidas.
 - [x] Estilo sincronizado em `index.html` (v1.69) e `beta.html` (v1.68).
+
+## Sincronização da Beta com a página principal, Imperatriz e segurança dos tucanos — v1.70 (02/12/2026)
+
+- [x] `beta.html` recebeu a implementação funcional mais recente de `index.html` (principal v1.69), preservando a interpretação por IA exclusiva da Beta.
+- [x] A Beta passa a usar o mesmo ranking, seta contornada, bolinhas, compartilhamento de imagem e demais ajustes da página principal.
+- [x] **A Imperatriz:** ao colidir com um tucano, absorve o inimigo, soma 1 ponto e incrementa o contador de uso do poder. Não perde vida nesse contato. A vida extra inicial concedida pela Imperatriz permanece inalterada.
+- [x] **Espaçamento:** a geração evita selecionar tucanos quando o obstáculo anterior estiver a menos de 520 unidades; também garante intervalo mínimo equivalente após um tucano.
+- [x] `api/interpretacao.js` migrou da OpenAI Responses API para a Gemini Interactions API (`gemini-3.8-flash` por padrão), mantendo autenticação Google, instruções e fallback JSON no cliente.
+- [x] A chave Gemini é lida exclusivamente no servidor por `GEMINI_API_KEY`; o modelo pode ser configurado com `GEMINI_MODEL`. A chave não é enviada ao navegador.
+- [ ] Configurar `GEMINI_API_KEY` no Vercel e validar uma interpretação real. Depois de confirmar o funcionamento, remover `OPENAI_API_KEY` e `OPENAI_MODEL` das variáveis de ambiente do projeto.
+- [ ] Testar colisão Imperatriz + tucano, pontuação +1, preservação da vida extra e distância de segurança dos tucanos em partidas reais.
+- Página Beta atualizada para **v1.70**; a página principal permanece em **v1.69**.
