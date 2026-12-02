@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>v 1.67 — Path of Sanira</title>
+<title>v 1.68 — Path of Sanira</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2225%22 fill=%22%23F28C28%22 stroke=%22%23F9C784%22 stroke-width=%224%22/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -65,7 +65,7 @@ button.alt{background:#2E2760;color:#F5EFE0;border:1px solid #6B5FB5}
 #end .rank-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #end .rank-meta{color:#CFC8E8;font-size:10px}
 #end .rank-dots{display:flex;gap:3px;justify-content:flex-end}
-#end .rank-dots .dot{width:9px;height:9px}
+#end .rank-dots-group{display:inline-flex;align-items:center;gap:3px;flex:none}#end .rank-dots .dot{display:block;width:9px;height:9px;border-radius:50%;flex:none}
 #end .rank-dots-trigger{display:flex;align-items:center;justify-content:flex-end;gap:3px;background:transparent;border:0;padding:5px;min-width:36px;cursor:pointer}#end .rank-dots-trigger:focus-visible{outline:2px solid #E8C46A;outline-offset:2px;border-radius:8px}#end .rank-dots-hint{font-size:13px;color:#E8C46A;margin-left:3px;line-height:1}
 #end .rank-cards-modal{position:absolute;inset:0;z-index:30;display:grid;place-items:center;padding:12px;background:rgba(13,11,31,.72);cursor:pointer}#end .rank-cards-modal-panel{width:min(92%,700px);max-height:94%;overflow:auto;padding:12px;border:1px solid #8B80C8;border-radius:14px;background:#211C45;box-shadow:0 12px 35px rgba(0,0,0,.35);text-align:center;cursor:default}#end .rank-cards-modal-panel h3{margin:0 0 8px;font:600 16px Georgia,serif;color:#F5EFE0}#end .rank-cards-modal-image{display:block;width:100%;height:auto;max-height:68vh;object-fit:contain;border-radius:8px}#end .rank-cards-modal-actions{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:10px}#end .rank-cards-modal-actions button{min-width:170px;background:#F3C74F;color:#34264F;border-color:#FFE08A;font-weight:700}#end .rank-cards-modal-status{min-height:14px;color:#CFC8E8;font-size:11px}
 #end .end-actions{display:flex;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px}
@@ -101,7 +101,7 @@ button.alt{background:#2E2760;color:#F5EFE0;border:1px solid #6B5FB5}
 
 <div id="draw" class="scr off"><div id="drawTitleSlot"><h2>Sua tiragem</h2><button id="go" class="off">Começar a meditar</button></div><div id="cards"></div><div id="drawControls"><button id="drawRedrawToggle" class="alt" aria-label="Sortear cartas novamente" title="Sortear cartas novamente">⟳</button><button id="drawFullscreenToggle" class="alt">Tela cheia</button><button id="drawMusicToggle" class="alt">Música: ligada</button></div></div>
 <div id="end" class="scr off"></div>
-<div id="homeControls"><button id="homeFullscreenToggle" class="alt">Tela cheia</button><button id="homeMusicToggle" class="alt">Música: ligada</button><button id="homeRankingToggle" class="alt">Ranking geral</button><span id="homeVersion">v1.67</span></div>
+<div id="homeControls"><button id="homeFullscreenToggle" class="alt">Tela cheia</button><button id="homeMusicToggle" class="alt">Música: ligada</button><button id="homeRankingToggle" class="alt">Ranking geral</button><span id="homeVersion">v1.68</span></div>
 
 
 
