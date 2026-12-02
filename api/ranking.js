@@ -8,7 +8,7 @@ module.exports = async function handler(req, res) {
   try {
     const credential = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
     await authorizePlayer(credential);
-    const data = await sheetsRequest('partidas!A:M');
+    const data = await sheetsRequest('partidas!A:O');
     const rows = (data.values || []).slice(1).filter(row => row[0]);
     const partidas = rows.map(row => ({
       id: String(row[0]),
@@ -20,7 +20,9 @@ module.exports = async function handler(req, res) {
       level: Number(row[7]) || 1,
       dreams: Number(row[8]) || 0,
       cards: (() => { try { return JSON.parse(row[9] || '[]'); } catch { return []; } })(),
-      cardNames: [10, 11, 12].map(index => String(row[index] || ''))
+      cardNames: [10, 11, 12].map(index => String(row[index] || '')),
+      interpretation: String(row[13] || ''),
+      interpretationSource: String(row[14] || '')
     })).sort((a, b) => (b.score - a.score) || (b.elapsedMs - a.elapsedMs));
     const rankingSecreto = partidas.filter(partida =>
       !(partida.cards || []).some(color => String(color).trim().toUpperCase() === '#F28C28') &&
