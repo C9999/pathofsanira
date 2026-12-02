@@ -1770,3 +1770,13 @@ Esta seção prevalece sobre qualquer referência anterior a cinco jogadores, ra
 - Nova rota protegida `api/interpretacao.js`: valida o login Google e mantém a chave `OPENAI_API_KEY` somente no servidor. Usa a Responses API com o modelo padrão `gpt-6-luna` (customizável por `OPENAI_MODEL`).
 - A funcionalidade de geração por IA existe somente em `beta.html`; `index.html` mantém a interpretação tradicional do JSON. Para preservar a regra de versão, os títulos e os indicadores visíveis de ambas as páginas passam a **v1.64**.
 - Configuração pendente no Vercel: adicionar a variável de ambiente `OPENAI_API_KEY` aos ambientes desejados (Preview para testar a Beta; Production somente se necessário). Sem essa variável, o fallback JSON é automático.
+
+
+## Imagem completa nos detalhes do ranking — página principal v1.65 (02/12/2026)
+
+- Ao selecionar as três bolinhas de uma partida no ranking da página principal, a modal passa a reconstruir e exibir a mesma imagem usada no compartilhamento: cenário do nível, Sanira, cartas, interpretação, pontuação, tempo e posição no ranking.
+- A imagem é gerada no navegador a partir dos dados persistidos; nenhum arquivo de imagem é enviado ou armazenado na planilha.
+- A aba `partidas` passa a usar as colunas **N — Interpretação** e **O — Fonte**. A API cria os cabeçalhos automaticamente quando ainda não existem.
+- `api/partidas.js` grava o texto integral e a fonte (`JSON` ou `IA`) junto com o resultado. A página principal envia a interpretação tradicional do JSON com fonte `JSON`.
+- `api/ranking.js` devolve esses campos para montar a imagem nos detalhes do ranking. Partidas antigas sem interpretação permanecem no ranking e exibem uma mensagem de indisponibilidade ao abrir os detalhes.
+- Alteração da página principal para **v1.65**, com o indicador `homeVersion` sincronizado ao título da aba. A Beta mantém seu próprio fluxo de interpretação; a API compartilhada aceita registros sem esses campos para manter compatibilidade.
