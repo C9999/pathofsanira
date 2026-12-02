@@ -1806,3 +1806,10 @@ Esta seção prevalece sobre qualquer referência anterior a cinco jogadores, ra
 - [x] Corrigida a exibição das três bolinhas de cartas em todas as linhas do ranking: os elementos agora têm `display` explícito e dimensões renderizáveis.
 - [x] Mantida a seta de acesso aos detalhes somente na linha da partida do jogador logado, posicionada antes das bolinhas.
 - [x] Correção sincronizada entre `index.html` (v1.68) e `beta.html` (v1.67).
+
+
+## Estudo visual de setas do ranking — 02/12/2026
+
+- [x] `Ranking.html` passou a apresentar seis alternativas de indicação de abertura: seta simples, seta em círculo, seta contornada, seta para baixo, botão circular amarelo e texto “Ver”.
+- [x] As opções são selecionáveis na própria página e mostram a linha do jogador atual com seta e a linha de outro jogador sem seta, mantendo as três bolinhas visíveis em ambas.
+- [x] Link da central de testes atualizado para descrever o experimento visual. Nenhuma alteração no ranking real.
