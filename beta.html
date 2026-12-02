@@ -551,6 +551,8 @@ async function finish(){
    interpretation=generated.interpretation.trim();interpretationSource='ia';
   }
  }catch(error){console.warn('Interpretação por IA indisponível; usando JSON.',error);}
+ entry.interpretation=interpretation;
+ entry.interpretationSource=interpretationSource;
  let ranking=[],rankingSecret=[],saveMessage='Resultado ainda não enviado.';
  try{
   if(!googleCredential)throw new Error('Entre com sua conta Google para registrar a partida.');
