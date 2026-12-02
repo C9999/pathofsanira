@@ -1759,3 +1759,14 @@ Esta seção prevalece sobre qualquer referência anterior a cinco jogadores, ra
 - **Duração:** os níveis 1 a 4 passam de 45 para **35 segundos** antes da transição. O modo de teste também encerra níveis selecionados após 35 segundos. O nível 5 continua sem limite no jogo normal e mantém o aumento de velocidade após 60 segundos; o modo de teste do nível 5 também usa o limite de 35 segundos para permitir validar a fase.
 - **Versão visível:** o número no rodapé da tela inicial (`homeVersion`) deve sempre corresponder à versão do título da aba do navegador. Atualizados para **v1.63** em `index.html` e `beta.html` (com sufixo Beta somente no título da aba).
 - As alterações foram replicadas nas duas páginas, mantendo equivalência funcional.
+
+
+## Interpretação gerada por IA na Beta — v1.64 (01/12/2026)
+
+- Quando as vidas da Sanira se esgotam e a tela **Meditação interrompida** é aberta, a Beta exibe imediatamente um estado de carregamento e solicita uma interpretação inédita à API da OpenAI.
+- A geração recebe as três cartas sorteadas, seus nomes e descrições, além das três mensagens de referência da combinação atual do JSON V2, para ancorar a simbologia sem simplesmente reproduzir o texto existente.
+- A interpretação gerada conecta as três cartas em uma narrativa profunda, em português, com contexto, tensão/transformação e uma reflexão final.
+- Se a chave da API não estiver configurada, a API estiver indisponível, houver erro, limite de uso ou resposta inválida, a Beta seleciona uma das mensagens atuais de `data/interpretacoes-tarot.json` e segue normalmente.
+- Nova rota protegida `api/interpretacao.js`: valida o login Google e mantém a chave `OPENAI_API_KEY` somente no servidor. Usa a Responses API com o modelo padrão `gpt-6-luna` (customizável por `OPENAI_MODEL`).
+- A funcionalidade de geração por IA existe somente em `beta.html`; `index.html` mantém a interpretação tradicional do JSON. Para preservar a regra de versão, os títulos e os indicadores visíveis de ambas as páginas passam a **v1.64**.
+- Configuração pendente no Vercel: adicionar a variável de ambiente `OPENAI_API_KEY` aos ambientes desejados (Preview para testar a Beta; Production somente se necessário). Sem essa variável, o fallback JSON é automático.
