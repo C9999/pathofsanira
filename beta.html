@@ -470,7 +470,7 @@ window.addEventListener('load',async()=>{
  if(stored){try{const result=await apiRequest('/api/auth',{method:'POST',body:JSON.stringify({credential:stored})});applyAuthorizedSession(result.user,stored);restored=true;}catch(e){try{sessionStorage.removeItem('pathofsanira_google_credential');}catch(_){}$('loginStatus').textContent='Sua sessão expirou. Entre novamente com o Google.';}}
  const wait=()=>{if(window.google?.accounts?.id){initializeGoogleLogin();if(!restored&&stored)google.accounts.id.prompt();}else setTimeout(wait,150);};wait();
 });
-function createShareImage({score,elapsedMs,rankPosition,level,cards,won,interpretation,playerName='Jogadora'}){
+function createShareImage({score,elapsedMs,rankPosition,level,cards,won,interpretation,playerName='Jogadora',rankingKind='general'}){
  return new Promise((resolve,reject)=>{
   const canvas=document.createElement('canvas');canvas.width=1080;
   const c=canvas.getContext('2d');
@@ -501,7 +501,7 @@ function createShareImage({score,elapsedMs,rankPosition,level,cards,won,interpre
   else if(level===4){for(let i=0;i<7;i++){const x=i*190-80,hh=210+(i%3)*70;c.fillStyle=i%2?'#A9C9DC':'#C5DDE8';c.beginPath();c.moveTo(x,850);c.lineTo(x+120,850-hh);c.lineTo(x+240,850);c.fill();c.fillStyle='#F8FCFD';c.beginPath();c.moveTo(x+120,850-hh);c.lineTo(x+90,850-hh+70);c.lineTo(x+150,850-hh+70);c.fill();}}
   else if(level===5){for(let i=0;i<150;i++){const x=(i*137)%1080,y=(i*83)%850;c.fillStyle=i%4===0?'#F3D98B':'#E8E5FF';c.globalAlpha=.55;c.beginPath();c.arc(x,y,i%7===0?3:1.5,0,Math.PI*2);c.fill();}c.globalAlpha=1;c.fillStyle='#62559A';c.beginPath();c.arc(820,370,125,0,Math.PI*2);c.fill();c.strokeStyle='#8C83C9';c.lineWidth=18;c.globalAlpha=.6;c.beginPath();c.ellipse(820,370,185,48,-.25,0,Math.PI*2);c.stroke();c.globalAlpha=1;}
   c.fillStyle=w.dark;c.fillRect(0,850,1080,h-850);c.fillStyle=w.ground;c.beginPath();c.moveTo(0,850);c.lineTo(1080,850);c.lineTo(1080,h);c.lineTo(0,h);c.fill();c.fillStyle='rgba(20,18,43,.18)';c.fillRect(0,0,1080,h);
-  c.textAlign='center';c.fillStyle='#F5EFE0';c.font='700 42px Georgia,serif';c.fillText('PATH OF SANIRA',540,92);
+  c.textAlign='left';c.textBaseline='alphabetic';const gameTitle='PATH OF SANIRA',secretLabel=rankingKind==='secret'?'(RANKING SECRETO)':'';c.font='700 42px Georgia,serif';const gameTitleWidth=c.measureText(gameTitle).width;c.font='700 21px system-ui,sans-serif';const secretLabelWidth=secretLabel?c.measureText(secretLabel).width:0;const titleGap=secretLabel?18:0;const titleStart=(1080-gameTitleWidth-titleGap-secretLabelWidth)/2;c.fillStyle='#F5EFE0';c.font='700 42px Georgia,serif';c.fillText(gameTitle,titleStart,92);if(secretLabel){c.fillStyle='#E8C46A';c.font='700 21px system-ui,sans-serif';c.fillText(secretLabel,titleStart+gameTitleWidth+titleGap,90);}
   if(imgs.feliz&&imgs.feliz.complete)c.drawImage(imgs.feliz,350,135,380,380);
   const hudCards=cards.map(card=>({name:card.nome,color:card.cor}));
   let pillFont=23;c.font='600 '+pillFont+'px system-ui,sans-serif';
