@@ -47,7 +47,7 @@ Path of Sanira é um jogo de ação e meditação com progressão por níveis, c
 ### Pontuação e Sonhos
 - Sonho comum vale 10 pontos.
 - Lua aplica multiplicador de 1,5.
-- Roda da Fortuna aplica multiplicador de 2.
+- Roda da Fortuna aplica multiplicador de 2 e aumenta a frequência de geração de Sonhos em 35%.
 - Os multiplicadores são cumulativos: Lua + Roda da Fortuna = 3× (30 pontos por Sonho).
 - Quando a Imperatriz coleta um tucano, ele acrescenta 1 Sonho ao contador e concede exatamente 1 ponto.
 - Lua e Roda da Fortuna não multiplicam a pontuação dos tucanos coletados pela Imperatriz; seus multiplicadores continuam valendo para Sonhos comuns.
@@ -160,3 +160,5 @@ Path of Sanira é um jogo de ação e meditação com progressão por níveis, c
 - Roda da Fortuna: Sorte no jogo.
 - Morte: Segunda chance.
 - Nenhuma mecânica ou descrição alterada. Roda mantém multiplicador 2 e frequência de Sonhos +35%.
+
+- Padronização complementar: títulos HTML da Principal e Beta e identificação da versão geral na central de testes em v1.84. Mantidas as versões independentes dos componentes e o histórico.
