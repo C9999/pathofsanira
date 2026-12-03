@@ -58,7 +58,7 @@ Path of Sanira é um jogo de ação e meditação com progressão por níveis, c
 - O Eremita permite planar por até 4 segundos por pulo na v1.81.
 - A Morte continua ativando somente quando todas as vidas acabam; concede 3 vidas, mostra as três bolinhas do HUD em magenta (`#D95FD0`), mantém Sanira em escala de cinza, preserva 3 segundos de invulnerabilidade e desativa as demais cartas.
 - Sacerdotisa ativa ao colidir com obstáculo ou inimigo e tem recarga de 10 segundos.
-- A coleta de Sonhos continua normalmente durante a recarga. a coleta volta a ser permitida quando a barra estiver cheia.
+- A coleta de Sonhos continua normalmente durante a recarga..
 - A Torre possui ativação por botão contextual, exibido junto ao indicador da carta e removido após o uso; não aparece na tela de espera.
 
 ### Transição entre níveis
