@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>v0.6 — Cartas — Path of Sanira</title>
+<title>v0.7 — Cartas — Path of Sanira</title>
 <style>
 :root{--bg:#14122B;--panel:#211C45;--panel2:#2E2760;--gold:#E8C46A;--cream:#F5EFE0;--muted:#CFC8E8;--line:#6B5FB5}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font:15px system-ui,sans-serif;padding:28px}
@@ -25,7 +25,7 @@ main{max-width:1180px;margin:auto}h1,h2{font-family:Georgia,serif;font-weight:60
 <main>
 <a class="back" href="teste.html">← Central de testes</a>
 <h1>Cartas</h1>
-<p class="muted">v0.6 · Catálogo visual alinhado às cartas da beta v0.29.</p>
+<p class="muted">v0.7 · Catálogo visual alinhado às cartas da versão v1.84.</p>
 <p>As cartas abaixo utilizam os mesmos nomes, numeração, cores, ilustrações e poderes apresentados na tiragem do jogo.</p>
 <div id="gallery" class="grid"></div>
 </main>
@@ -34,15 +34,15 @@ const TAROT_ART={"louco":"<svg class=\"tarot-art\" viewBox=\"0 0 100 120\" aria-
 const CARDS=[
 {id:'louco',num:'0',nome:'O Louco',poder:'Pulo duplo',desc:'No segundo pulo, Sanira gira 360° rapidamente.',cor:'#5FCFE0'},
 {id:'mago',num:'I',nome:'O Mago',poder:'Ímã',desc:'Atrai Sonhos próximos.',cor:'#A78BDB'},
-{id:'sacer',num:'II',nome:'A Sacerdotisa',poder:'Intuição',desc:'Protege automaticamente contra uma colisão com obstáculo ou inimigo. Após ativar, recarrega em 10 segundos.',cor:'#6CC38A'},
-{id:'imper',num:'III',nome:'A Imperatriz',poder:'Vida extra e Conquistadora',desc:'Ganha mais uma vida. Ao colidir com um tucano, coleta-o como um Sonho e recebe 1 ponto.',cor:'#F28FB1'},
+{id:'sacer',num:'II',nome:'A Sacerdotisa',poder:'Intuição',desc:'Protege automaticamente contra uma colisão com obstáculo ou inimigo. Ativa ao colidir e leva 10 segundos para recarregar.',cor:'#6CC38A'},
+{id:'imper',num:'III',nome:'A Imperatriz',poder:'Vida extra e Conquistadora',desc:'Ganha mais uma vida. E coleta os Tucanos que valem 1 ponto cada.',cor:'#F28FB1'},
 {id:'carro',num:'VII',nome:'O Carro',poder:'Arrancada',desc:'Velocidade +40%.',cor:'#3FBFA8'},
-{id:'forca',num:'VIII',nome:'A Força',poder:'Sua força é a sua maior habilidade',desc:'Começa a sessão com 3 níveis de vida.',cor:'#F28C28'},
+{id:'forca',num:'VIII',nome:'A Força',poder:'Sua força é a sua maior habilidade',desc:'Começa a sessão de meditação com 3 níveis de vida.',cor:'#F28C28'},
 {id:'eremita',num:'IX',nome:'O Eremita',poder:'Flutuação',desc:'Segure no ar para planar por até 4 segundos a cada pulo.',cor:'#5B8DEF'},
-{id:'roda',num:'X',nome:'A Roda da Fortuna',poder:'Sorte no jogo',desc:'Cada Sonho coletado recebe multiplicador de 2.',cor:'#B5D96B'},
-{id:'morte',num:'XIII',nome:'A Morte',poder:'Segunda chance',desc:'Ao perder todas as vidas, renasce com 3 vidas; as bolinhas ficam magenta, Sanira fica cinza e perde os outros poderes. Tem 3 segundos de invulnerabilidade.',cor:'#D95FD0'},
-{id:'torre',num:'XVI',nome:'A Torre',poder:'Relâmpago',desc:'Limpa os obstáculos 1 vez, quando você tocar no ⚡.',cor:'#E8604C'},
-{id:'lua',num:'XVIII',nome:'A Lua',poder:'Noite eterna',desc:'Reduz a visibilidade e multiplica por 1,5 a pontuação dos Sonhos.',cor:'#E6E9F0'},
+{id:'roda',num:'X',nome:'A Roda da Fortuna',poder:'Sorte no jogo',desc:'Cada Sonho coletado tem sua pontuação multiplicada por x2.',cor:'#B5D96B'},
+{id:'morte',num:'XIII',nome:'A Morte',poder:'Segunda chance',desc:'Ao perder todas as vidas, renasce com 3 vidas. Mas perde todas as outras cartas.',cor:'#D95FD0'},
+{id:'torre',num:'XVI',nome:'A Torre',poder:'Relâmpago',desc:'O raio limpa a tela de inimigos e obstáculos. A cada nível 1 raio novo é liberado e podem ser acumulados.',cor:'#E8604C'},
+{id:'lua',num:'XVIII',nome:'A Lua',poder:'Noite eterna',desc:'Menos visão, pontos x1,5.',cor:'#E6E9F0'},
 {id:'sol',num:'XIX',nome:'O Sol',poder:'Proteção solar',desc:'Reduz em 0,5 o dano recebido em colisões com inimigos.',cor:'#F3C74F'}];
 document.getElementById('gallery').innerHTML=CARDS.map(c=>`<article class="tarot-card" style="border-color:${c.cor}88">
 <div class="tarot-top" style="color:${c.cor}">${c.num}</div>
