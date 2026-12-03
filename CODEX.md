@@ -162,3 +162,5 @@ Path of Sanira é um jogo de ação e meditação com progressão por níveis, c
 - Nenhuma mecânica ou descrição alterada. Roda mantém multiplicador 2 e frequência de Sonhos +35%.
 
 - Padronização complementar: títulos HTML da Principal e Beta e identificação da versão geral na central de testes em v1.84. Mantidas as versões independentes dos componentes e o histórico.
+
+- Catálogo `Cartas.html` v0.7: nomes, cores e descrições das 12 cartas sincronizados com a versão geral v1.84; central de testes atualizada.
