@@ -1,7 +1,7 @@
 # Path of Sanira — Codex do projeto
 
-**Versão principal:** v1.80  
-**Versão Beta:** v1.80 (sincronizada com a página principal)  
+**Versão principal:** v1.81  
+**Versão Beta:** v1.81 (sincronizada com a página principal)  
 **Repositório:** https://github.com/C9999/pathofsanira  
 **Produção:** https://pathofsanira.vercel.app/  
 **Beta:** https://pathofsanira.vercel.app/beta.html  
@@ -54,9 +54,9 @@ Path of Sanira é um jogo de ação e meditação com progressão por níveis, c
 - O contador de Sonhos considera as unidades coletadas e é uma métrica distinta da pontuação total.
 
 ### Poderes
-- O Carro concede bônus de velocidade; o bônus foi ajustado para +40% na v1.80.
-- O Eremita permite planar por até 2 segundos por pulo na v1.80.
-- A Morte continua ativando somente quando todas as vidas acabam; na v1.80, concede 3 vidas, mantém Sanira em escala de cinza, preserva 3 segundos de invulnerabilidade e desativa as demais cartas.
+- O Carro concede bônus de velocidade; o bônus é +40% (ajustado na v1.80).
+- O Eremita permite planar por até 4 segundos por pulo na v1.81.
+- A Morte continua ativando somente quando todas as vidas acabam; concede 3 vidas, mostra as três bolinhas do HUD em magenta (`#D95FD0`), mantém Sanira em escala de cinza, preserva 3 segundos de invulnerabilidade e desativa as demais cartas.
 - Sacerdotisa ativa ao colidir com obstáculo ou inimigo.
 - O tempo de recarga segue o intervalo definido pela barra do poder.
 - Durante a recarga, não é possível coletar Sonhos; a coleta volta a ser permitida quando a barra estiver cheia.
@@ -94,9 +94,9 @@ Path of Sanira é um jogo de ação e meditação com progressão por níveis, c
 
 ## 6. Histórico recente
 
-### v1.80 — ajustes de poderes (principal e Beta)
+### v1.81 — correções de explicações e HUD (principal e Beta)\n- Corrige a descrição do Carro na lista de poderes usados: +40%, evitando a mensagem antiga de +50%.\n- O Eremita passa a planar por até 4 segundos por pulo.\n- Ao renascer pela Morte, as três bolinhas de vida do HUD aparecem na cor magenta da carta (`#D95FD0`).\n- Atualiza descrições da Morte, Carro e Eremita nas cartas e nos experimentos.\n\n### v1.80 — ajustes de poderes (principal e Beta)
 - O Carro: bônus de velocidade reduzido de +50% para +40%.
-- O Eremita: limite de flutuação aumentado de 1,5 s para 2 s por pulo.
+- O Eremita: limite de flutuação aumentado de 1,5 s para 2 s por pulo (regra posteriormente ampliada para 4 s na v1.81).
 - A Morte: ao esgotar todas as vidas, renasce com 3 vidas em vez de 1; mantém escala de cinza, 3 s de invulnerabilidade e perda dos demais poderes.
 - Atualiza a central de testes para identificar a página principal e a Beta como v1.80.
 
