@@ -1,7 +1,7 @@
 # Path of Sanira — Codex do projeto
 
-**Versão principal:** v1.82  
-**Versão Beta:** v1.81 (sincronizada com a página principal)  
+**Versão principal:** v1.83  
+**Versão Beta:** v1.83 (sincronizada com a página principal)  
 **Repositório:** https://github.com/C9999/pathofsanira  
 **Produção:** https://pathofsanira.vercel.app/  
 **Beta:** https://pathofsanira.vercel.app/beta.html  
@@ -146,3 +146,10 @@ Path of Sanira é um jogo de ação e meditação com progressão por níveis, c
 - Sonhos comuns continuam com os multiplicadores cumulativos de Lua e Roda.
 - Carro permanece em +40% e Eremita em até 4 segundos por pulo.
 - Arquivos: `index.html`, `beta.html`, `Cartas.html`, `Sanira.html`, `CODEX.md`, `README.md` e `teste.html`.
+
+
+### v1.83 — textos da tela de Meditação interrompida
+- Atualiza somente as descrições exibidas para Sacerdotisa, Imperatriz, Força, Roda da Fortuna, Morte e Torre, conforme decisões do usuário.
+- Mantém sem alterações os textos de Louco, Mago, Carro, Eremita, Lua e Sol.
+- Nenhuma mecânica ou regra de pontuação foi alterada nesta atualização.
+- Principal e Beta sincronizadas em v1.83.
