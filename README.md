@@ -1,4 +1,4 @@
-> **Estado atual:** página principal e Beta **v1.81** (Carro +40%, Eremita 4 s, Morte com 3 vidas e HUD magenta). Consulte [CODEX.md](CODEX.md) para regras atuais, estrutura, versionamento e histórico de decisões.\n\n# Path of Sanira — Escopo e fases
+> **Estado atual:** página principal e Beta **v1.82** (Carro +40%, Eremita 4 s, Morte com 3 vidas e HUD magenta). Consulte [CODEX.md](CODEX.md) para regras atuais, estrutura, versionamento e histórico de decisões.\n\n# Path of Sanira — Escopo e fases
 
 ## 1. Visão geral
 
