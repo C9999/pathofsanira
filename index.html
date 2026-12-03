@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>v 1.71 — Path of Sanira</title>
+<title>v 1.72 — Path of Sanira</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2225%22 fill=%22%23F28C28%22 stroke=%22%23F9C784%22 stroke-width=%224%22/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -101,7 +101,7 @@ button.alt{background:#2E2760;color:#F5EFE0;border:1px solid #6B5FB5}
 
 <div id="draw" class="scr off"><div id="drawTitleSlot"><h2>Sua tiragem</h2><button id="go" class="off">Começar a meditar</button></div><div id="cards"></div><div id="drawControls"><button id="drawRedrawToggle" class="alt" aria-label="Sortear cartas novamente" title="Sortear cartas novamente">⟳</button><button id="drawFullscreenToggle" class="alt">Tela cheia</button><button id="drawMusicToggle" class="alt">Música: ligada</button></div></div>
 <div id="end" class="scr off"></div>
-<div id="homeControls"><button id="homeFullscreenToggle" class="alt">Tela cheia</button><button id="homeMusicToggle" class="alt">Música: ligada</button><button id="homeRankingToggle" class="alt">Ranking geral</button><span id="homeVersion">v1.71</span></div>
+<div id="homeControls"><button id="homeFullscreenToggle" class="alt">Tela cheia</button><button id="homeMusicToggle" class="alt">Música: ligada</button><button id="homeRankingToggle" class="alt">Ranking geral</button><span id="homeVersion">v1.72</span></div>
 
 
 
@@ -541,13 +541,6 @@ async function finish(){
  const interpretationSource='JSON';
  entry.interpretation=interpretation;
  entry.interpretationSource=interpretationSource;
- try{
-  if(!googleCredential)throw new Error('Entre com sua conta Google para registrar a partida.');
-  await apiRequest('/api/partidas',{method:'POST',body:JSON.stringify({credential:googleCredential,partida:entry})});
-  saveMessage='Partida registrada no ranking online.';
-  const result=await apiRequest('/api/ranking',{headers:{Authorization:'Bearer '+googleCredential}});
-  ranking=result.partidas||[];rankingSecret=result.rankingSecreto||[];
- }catch(error){saveMessage=error.message;}
  const tarotDots=cards.map(c=>'<span class="tarot-card-pill"><span class="dot" style="background:'+c.cor+'"></span>'+c.nome+'</span>').join('');
  $('end').innerHTML='<div id="tarotInterpretation"><h2>Interpretação da sua tiragem</h2><div class="tarot-result-dots">'+tarotDots+'</div><p>'+interpretation+'</p><button id="continueToRanking">Continuar</button></div>';
  $('end').classList.remove('off');$('powerBtn').style.display='none';
@@ -565,6 +558,16 @@ async function finish(){
   const shareButton=$('shareResult');if(shareButton)shareButton.onclick=async()=>{const button=shareButton,status=$('shareStatus');button.disabled=true;button.textContent='Preparando...';try{const blob=await createShareImage({score:Math.round(S.score),elapsedMs,rankPosition,level:S.level,cards,won,interpretation,playerName:authorizedPlayer?.name||'Jogadora'});const file=new File([blob],'path-of-sanira-resultado.png',{type:'image/png'});const shareText='Path of Sanira · '+Math.round(S.score)+' pontos'+(rankPosition?' · '+rankPosition+'º no ranking':'')+' · Nível '+S.level;if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Meu resultado no Path of Sanira',text:shareText});status.textContent='Imagem compartilhada.';}else if(navigator.share){await navigator.share({title:'Meu resultado no Path of Sanira',text:shareText});status.textContent='Seu navegador compartilhou o resumo em texto; não oferece envio de imagem.';}else{const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='path-of-sanira-resultado.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);status.textContent='Imagem salva no aparelho.';}}catch(error){if(error.name!=='AbortError')status.textContent='Não foi possível compartilhar: '+error.message;}finally{button.disabled=false;button.textContent='Compartilhar';}};
  };
  $('continueToRanking').onclick=showRanking;
+ // A interpretação precisa aparecer imediatamente; o registro e o ranking não podem bloquear a tela final.
+ (async()=>{
+   try{
+    if(!googleCredential)throw new Error('Entre com sua conta Google para registrar a partida.');
+    await apiRequest('/api/partidas',{method:'POST',body:JSON.stringify({credential:googleCredential,partida:entry})});
+    saveMessage='Partida registrada no ranking online.';
+    const result=await apiRequest('/api/ranking',{headers:{Authorization:'Bearer '+googleCredential}});
+    ranking=result.partidas||[];rankingSecret=result.rankingSecreto||[];
+   }catch(error){saveMessage=error.message;}
+ })();
 }
 
 function mount(off,col,base,amp,seed){
