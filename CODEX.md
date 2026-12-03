@@ -1,6 +1,6 @@
 # Path of Sanira — Codex do projeto
 
-**Versão principal:** v1.81  
+**Versão principal:** v1.82  
 **Versão Beta:** v1.81 (sincronizada com a página principal)  
 **Repositório:** https://github.com/C9999/pathofsanira  
 **Produção:** https://pathofsanira.vercel.app/  
@@ -49,17 +49,16 @@ Path of Sanira é um jogo de ação e meditação com progressão por níveis, c
 - Lua aplica multiplicador de 1,5.
 - Roda da Fortuna aplica multiplicador de 2.
 - Os multiplicadores são cumulativos: Lua + Roda da Fortuna = 3× (30 pontos por Sonho).
-- Quando a Imperatriz coleta um tucano, a coleta conta como um Sonho normal e recebe os modificadores ativos.
-- A coleta de tucano pela Imperatriz não concede ponto extra separado: concede o valor do Sonho com os multiplicadores.
+- Quando a Imperatriz coleta um tucano, ele acrescenta 1 Sonho ao contador e concede exatamente 1 ponto.
+- Lua e Roda da Fortuna não multiplicam a pontuação dos tucanos coletados pela Imperatriz; seus multiplicadores continuam valendo para Sonhos comuns.
 - O contador de Sonhos considera as unidades coletadas e é uma métrica distinta da pontuação total.
 
 ### Poderes
 - O Carro concede bônus de velocidade; o bônus é +40% (ajustado na v1.80).
 - O Eremita permite planar por até 4 segundos por pulo na v1.81.
 - A Morte continua ativando somente quando todas as vidas acabam; concede 3 vidas, mostra as três bolinhas do HUD em magenta (`#D95FD0`), mantém Sanira em escala de cinza, preserva 3 segundos de invulnerabilidade e desativa as demais cartas.
-- Sacerdotisa ativa ao colidir com obstáculo ou inimigo.
-- O tempo de recarga segue o intervalo definido pela barra do poder.
-- Durante a recarga, não é possível coletar Sonhos; a coleta volta a ser permitida quando a barra estiver cheia.
+- Sacerdotisa ativa ao colidir com obstáculo ou inimigo e tem recarga de 10 segundos.
+- A coleta de Sonhos continua normalmente durante a recarga. a coleta volta a ser permitida quando a barra estiver cheia.
 - A Torre possui ativação por botão contextual, exibido junto ao indicador da carta e removido após o uso; não aparece na tela de espera.
 
 ### Transição entre níveis
@@ -139,3 +138,11 @@ Path of Sanira é um jogo de ação e meditação com progressão por níveis, c
 - Não deduzir composição de pontuação de uma partida apenas pelo total de Sonhos: são métricas diferentes.
 - O registro atual de partidas não detalha cada coleta individual nem quais modificadores estavam ativos no instante da coleta.
 - Não alterar regras consolidadas sem confirmação explícita quando a mudança impactar equilíbrio, pontuação ou progressão.
+
+
+### v1.82 — Ajustes de descrições e contagem da Imperatriz
+- Sacerdotisa: descrição alinhada à recarga de 10 segundos, sem mencionar coleta durante a recarga.
+- Imperatriz: tucano coletado vale exatamente 1 Sonho e 1 ponto, sem multiplicadores de Lua ou Roda.
+- Sonhos comuns continuam com os multiplicadores cumulativos de Lua e Roda.
+- Carro permanece em +40% e Eremita em até 4 segundos por pulo.
+- Arquivos: `index.html`, `beta.html`, `Cartas.html`, `Sanira.html`, `CODEX.md`, `README.md` e `teste.html`.
