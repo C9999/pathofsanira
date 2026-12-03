@@ -1,4 +1,4 @@
-> **Estado atual:** página principal e Beta **v1.80** (Carro +40%, Eremita 2 s, Morte com 3 vidas). Consulte [CODEX.md](CODEX.md) para regras atuais, estrutura, versionamento e histórico de decisões.\n\n# Path of Sanira — Escopo e fases
+> **Estado atual:** página principal e Beta **v1.81** (Carro +40%, Eremita 4 s, Morte com 3 vidas e HUD magenta). Consulte [CODEX.md](CODEX.md) para regras atuais, estrutura, versionamento e histórico de decisões.\n\n# Path of Sanira — Escopo e fases
 
 ## 1. Visão geral
 
@@ -238,11 +238,11 @@ Cada poder tem uma cor, usada nas faixas das mangas e no V do peito da personage
 | Carta | Na demo |
 |-------|---------|
 | O Carro | Só velocidade +25%. O dash com toque duplo ficou de fora. |
-| O Eremita | Planar com limite de 1,5 s por pulo. |
+| O Eremita | Planar por até 4 s por pulo (v1.81). |
 | A Torre | Ativada por você, tocando no botão ⚡. Limpa os obstáculos da tela, 1 vez por corrida. |
 | O Mago | Atrai moedas e estrelas. |
 | A Roda da Fortuna | As moedas douradas passam de 2 para 4 entre as 10. |
 
-**Testes feitos:** 20 verificações automáticas em um navegador de teste (Chromium), todas passaram. Cobrem o pulo duplo do Louco e a recarga, a câmera lenta da Sacerdotisa, o renascimento da Morte, a ordem Sol, Imperatriz e Morte absorvendo batidas, o pulo da Força (+35%), o planar do Eremita, a velocidade do Carro, as moedas douradas da Roda, o bônus da Lua, o relâmpago da Torre e uma corrida completa com 10 moedas e 4 estrelas. Ainda não foi testada em um celular de verdade.
+**Regras atuais dos poderes na v1.81:** O Carro aumenta a velocidade em 40%; O Eremita permite planar por até 4 segundos por pulo; A Morte, ao esgotar as vidas, renasce com 3 vidas, mostra as três bolinhas do HUD em magenta (`#D95FD0`), mantém Sanira cinza, concede 3 segundos de invulnerabilidade e remove os demais poderes.\n\n**Testes feitos:** 20 verificações automáticas em um navegador de teste (Chromium), todas passaram. Cobrem o pulo duplo do Louco e a recarga, a câmera lenta da Sacerdotisa, o renascimento da Morte, a ordem Sol, Imperatriz e Morte absorvendo batidas, o pulo da Força (+35%), o planar do Eremita, a velocidade do Carro, as moedas douradas da Roda, o bônus da Lua, o relâmpago da Torre e uma corrida completa com 10 moedas e 4 estrelas. Ainda não foi testada em um celular de verdade.
 
 **Fora da demo:** buracos, frase final com vocabulário de tarot, dash do Carro, tipos variados de inimigo e som.
