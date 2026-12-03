@@ -528,6 +528,7 @@ async function finish(){
  currentRankId=entry.id;
  const powers=cards.map(c=>'<div class="pu"><span class="dot" style="background:'+c.cor+'"></span><div><b>'+c.nome+'</b><small>'+c.desc+'</small></div></div>').join('');
  let ranking=[],rankingSecret=[],saveMessage='Resultado ainda não enviado.';
+
  let tarotData=null;
  try{
   const response=await fetch('data/interpretacoes-tarot.json',{cache:'no-store'});
@@ -545,10 +546,17 @@ async function finish(){
  entry.interpretation=interpretation;
  entry.interpretationSource='JSON';
  const tarotDots=cards.map(c=>'<span class="tarot-card-pill"><span class="dot" style="background:'+c.cor+'"></span>'+c.nome+'</span>').join('');
- $('end').innerHTML='<div id="tarotInterpretation"><h2>Interpretação da sua tiragem</h2><div class="tarot-result-dots">'+tarotDots+'</div><p>' + escapeRankingHtml(interpretation) + '</p><button id="continueToRanking">Continuar</button></div>';
+ $('end').innerHTML='<div id="tarotInterpretation"><h2>Interpretação da sua tiragem</h2><div class="tarot-result-dots">'+tarotDots+'</div><p>' + interpretation + '</p><button id="continueToRanking">Continuar</button></div>';
  $('end').classList.remove('off');$('powerBtn').style.display='none';
 
-$('backMenu').onclick=showMenu;
+
+ const showRanking=()=>{
+  const general=ranking,secret=rankingSecret;
+  const secretEnabled=!cards.some(card=>card.id==='forca'),active=secretEnabled?'secret':'general';
+  const generalRows=renderRankingRows(general,currentRankId,true,'general');
+  const secretRows=renderRankingRows(secret,currentRankId,false,'secret');
+  $('end').innerHTML='<div class="end-layout"><section class="end-panel"><h2>'+(won?'Sessão concluída':'Meditação interrompida')+'</h2><div class="stats"><div class="stat"><b>'+Math.round(S.score).toLocaleString('pt-BR')+'</b><span>Pontos</span></div><div class="stat"><b>'+formatTime(elapsedMs)+'</b><span>Tempo meditando</span></div><div class="stat"><b>'+S.level+'</b><span>Nível</span></div><div class="stat"><b>'+(S.stars*10).toLocaleString('pt-BR')+'</b><span>Sonhos</span></div></div><div style="font-size:13px;color:#CFC8E8">Poderes usados</div>'+powers+'<p id="saveStatus">'+escapeRankingHtml(saveMessage)+'</p><div class="end-actions"><button id="backMenu">Voltar à tela inicial</button></div></section><section class="end-panel">'+rankingTabsMarkup(generalRows,secretRows,active,secretEnabled)+'<small id="shareStatus"></small></section></div>';
+  $('end').classList.remove('off');$('powerBtn').style.display='none';$('backMenu').onclick=showMenu;
   setupRankingTabs($('end'));bindRankingCardModals($('end'),general,secret);
   const rankIndex=general.findIndex(r=>r.id===currentRankId),rankPosition=rankIndex>=0?rankIndex+1:null;
   const rankingList=$('rankingGeneralView')?.querySelector('.ranking');
