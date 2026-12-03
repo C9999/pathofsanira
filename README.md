@@ -1,4 +1,4 @@
-> **Estado atual:** página principal e Beta **v1.83** (Carro +40%, Eremita 4 s, Morte com 3 vidas e HUD magenta). Consulte [CODEX.md](CODEX.md) para regras atuais, estrutura, versionamento e histórico de decisões.\n\n# Path of Sanira — Escopo e fases
+> **Estado atual:** página principal e Beta **v1.84** (Carro +40%, Eremita 4 s, Morte com 3 vidas e HUD magenta). Consulte [CODEX.md](CODEX.md) para regras atuais, estrutura, versionamento e histórico de decisões.\n\n# Path of Sanira — Escopo e fases
 
 ## 1. Visão geral
 
@@ -146,8 +146,8 @@ Modelo atual das cartas, em ordem de arcano. Os valores são sugestões e serão
 | VII | O Carro | Arrancada | Mais velocidade e dash com toque duplo, que atravessa um obstáculo. |
 | VIII | A Força | Pulo maior | +35% de altura no pulo. Aparece em 90% das corridas como 1ª carta. |
 | IX | O Eremita | Flutuação | Segurar no ar faz a personagem planar. |
-| X | A Roda da Fortuna | Sorte | Moedas douradas com o dobro de chance. |
-| XIII | A Morte | Renascimento | Volta uma vez depois de bater, com 3 s de invulnerabilidade. |
+| X | A Roda da Fortuna | Sorte no jogo | Moedas douradas com o dobro de chance. |
+| XIII | A Morte | Segunda chance | Volta uma vez depois de bater, com 3 s de invulnerabilidade. |
 | XVI | A Torre | Relâmpago | Limpa os obstáculos da tela, 1 vez por corrida. |
 | XVIII | A Lua | Noite eterna | Menos visão, pontuação x1,5. |
 | XIX | O Sol | Escudo solar | Absorve 1 batida e recarrega em 20 s. |
@@ -212,8 +212,8 @@ Cada poder tem uma cor, usada nas faixas das mangas e no V do peito da personage
 | VII | O Carro | Arrancada | Turquesa | `#3FBFA8` |
 | VIII | A Força | Pulo maior | Laranja | `#F28C28` |
 | IX | O Eremita | Flutuação | Azul | `#5B8DEF` |
-| X | A Roda da Fortuna | Sorte | Lima | `#B5D96B` |
-| XIII | A Morte | Renascimento | Magenta | `#D95FD0` |
+| X | A Roda da Fortuna | Sorte no jogo | Lima | `#B5D96B` |
+| XIII | A Morte | Segunda chance | Magenta | `#D95FD0` |
 | XVI | A Torre | Relâmpago | Vermelho | `#E8604C` |
 | XVIII | A Lua | Noite eterna | Prata | `#E6E9F0` |
 | XIX | O Sol | Escudo solar | Amarelo | `#F3C74F` |
