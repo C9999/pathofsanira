@@ -1,4 +1,4 @@
-# Path of Sanira — Escopo e fases
+> **Estado atual:** jogo na versão **v1.79**. Página principal e Beta sincronizadas. Consulte [CODEX.md](CODEX.md) para regras atuais, estrutura, versionamento e histórico de decisões.\n\n# Path of Sanira — Escopo e fases
 
 ## 1. Visão geral
 
