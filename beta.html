@@ -527,6 +527,7 @@ async function finish(){
  const won=!S.dead,elapsedMs=Math.round((S.elapsed||0)*1000),entry={id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(36).slice(2)),score:Math.round(S.score),elapsedMs,level:S.level,dreams:Math.round((S.stars||0)*10),cards:cards.map(c=>c.cor)};
  currentRankId=entry.id;
  const powers=cards.map(c=>'<div class="pu"><span class="dot" style="background:'+c.cor+'"></span><div><b>'+c.nome+'</b><small>'+c.desc+'</small></div></div>').join('');
+ let ranking=[],rankingSecret=[],saveMessage='Resultado ainda não enviado.';
  let interpretation=["Esta tiragem reúne movimentos diferentes e convida a observar o que merece continuidade, o que precisa de ajuste e qual passo está ao seu alcance.","O momento pode combinar abertura e incerteza. Reúna informações, respeite seus limites e permita que a compreensão amadureça antes de decidir.","As cartas sugerem uma passagem que pede equilíbrio entre intenção e realidade. Nem tudo está definido; suas escolhas ainda podem influenciar o caminho."][Math.floor(Math.random()*3)];
  entry.interpretation=interpretation;
  entry.interpretationSource='JSON';
