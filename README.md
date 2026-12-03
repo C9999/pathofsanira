@@ -243,7 +243,7 @@ Cada poder tem uma cor, usada nas faixas das mangas e no V do peito da personage
 | O Mago | Atrai moedas e estrelas. |
 | A Roda da Fortuna | As moedas douradas passam de 2 para 4 entre as 10. |
 
-**Regras atuais dos poderes na v1.81:** O Carro aumenta a velocidade em 40%; O Eremita permite planar por até 4 segundos por pulo; A Morte, ao esgotar as vidas, renasce com 3 vidas, mostra as três bolinhas do HUD em magenta (`#D95FD0`), mantém Sanira cinza, concede 3 segundos de invulnerabilidade e remove os demais poderes.
+**Regras atuais dos poderes na v1.82:** A Sacerdotisa tem recarga de 10 segundos; cada tucano coletado pela Imperatriz vale 1 Sonho e 1 ponto fixos, sem multiplicadores de Lua ou Roda; O Carro aumenta a velocidade em 40%; O Eremita permite planar por até 4 segundos por pulo; A Morte, ao esgotar as vidas, renasce com 3 vidas, mostra as três bolinhas do HUD em magenta (`#D95FD0`), mantém Sanira cinza, concede 3 segundos de invulnerabilidade e remove os demais poderes.
 
 **Testes feitos:** 20 verificações automáticas em um navegador de teste (Chromium), todas passaram. Cobrem o pulo duplo do Louco e a recarga, a câmera lenta da Sacerdotisa, o renascimento da Morte, a ordem Sol, Imperatriz e Morte absorvendo batidas, o pulo da Força (+35%), o planar do Eremita, a velocidade do Carro, as moedas douradas da Roda, o bônus da Lua, o relâmpago da Torre e uma corrida completa com 10 moedas e 4 estrelas. Ainda não foi testada em um celular de verdade.
 
