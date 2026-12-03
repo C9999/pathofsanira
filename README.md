@@ -252,3 +252,5 @@ Cada poder tem uma cor, usada nas faixas das mangas e no V do peito da personage
 
 ### v1.84 — nomes oficiais dos poderes
 Imperatriz: Vida extra e Conquistadora; Força: Sua força é a sua maior habilidade; Roda da Fortuna: Sorte no jogo; Morte: Segunda chance. As mecânicas permanecem inalteradas. As versões dos componentes de estudo são independentes da versão geral.
+
+Catálogo de cartas na central de testes: v0.7, com os nomes e descrições das 12 cartas sincronizados com o jogo v1.84.
