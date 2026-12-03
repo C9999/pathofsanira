@@ -94,7 +94,13 @@ Path of Sanira é um jogo de ação e meditação com progressão por níveis, c
 
 ## 6. Histórico recente
 
-### v1.81 — correções de explicações e HUD (principal e Beta)\n- Corrige a descrição do Carro na lista de poderes usados: +40%, evitando a mensagem antiga de +50%.\n- O Eremita passa a planar por até 4 segundos por pulo.\n- Ao renascer pela Morte, as três bolinhas de vida do HUD aparecem na cor magenta da carta (`#D95FD0`).\n- Atualiza descrições da Morte, Carro e Eremita nas cartas e nos experimentos.\n\n### v1.80 — ajustes de poderes (principal e Beta)
+### v1.81 — correções de explicações e HUD (principal e Beta)
+- Corrige a descrição do Carro na lista de poderes usados: +40%, evitando a mensagem antiga de +50%.
+- O Eremita passa a planar por até 4 segundos por pulo.
+- Ao renascer pela Morte, as três bolinhas de vida do HUD aparecem na cor magenta da carta (`#D95FD0`).
+- Atualiza descrições da Morte, Carro e Eremita nas cartas e nos experimentos.
+
+### v1.80 — ajustes de poderes (principal e Beta)
 - O Carro: bônus de velocidade reduzido de +50% para +40%.
 - O Eremita: limite de flutuação aumentado de 1,5 s para 2 s por pulo (regra posteriormente ampliada para 4 s na v1.81).
 - A Morte: ao esgotar todas as vidas, renasce com 3 vidas em vez de 1; mantém escala de cinza, 3 s de invulnerabilidade e perda dos demais poderes.
