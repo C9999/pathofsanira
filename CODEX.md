@@ -1,7 +1,7 @@
 # Path of Sanira — Codex do projeto
 
-**Versão principal:** v1.83  
-**Versão Beta:** v1.83 (sincronizada com a página principal)  
+**Versão principal:** v1.84  
+**Versão Beta:** v1.84 (sincronizada com a página principal)  
 **Repositório:** https://github.com/C9999/pathofsanira  
 **Produção:** https://pathofsanira.vercel.app/  
 **Beta:** https://pathofsanira.vercel.app/beta.html  
@@ -153,3 +153,10 @@ Path of Sanira é um jogo de ação e meditação com progressão por níveis, c
 - Mantém sem alterações os textos de Louco, Mago, Carro, Eremita, Lua e Sol.
 - Nenhuma mecânica ou regra de pontuação foi alterada nesta atualização.
 - Principal e Beta sincronizadas em v1.83.
+
+### v1.84 — nomes dos poderes
+- Imperatriz: Vida extra e Conquistadora.
+- Força: Sua força é a sua maior habilidade.
+- Roda da Fortuna: Sorte no jogo.
+- Morte: Segunda chance.
+- Nenhuma mecânica ou descrição alterada. Roda mantém multiplicador 2 e frequência de Sonhos +35%.
