@@ -237,7 +237,7 @@ Cada poder tem uma cor, usada nas faixas das mangas e no V do peito da personage
 
 | Carta | Na demo |
 |-------|---------|
-| O Carro | Só velocidade +25%. O dash com toque duplo ficou de fora. |
+| O Carro | Velocidade +40%; o dash com toque duplo ficou de fora. |
 | O Eremita | Planar por até 4 s por pulo (v1.81). |
 | A Torre | Ativada por você, tocando no botão ⚡. Limpa os obstáculos da tela, 1 vez por corrida. |
 | O Mago | Atrai moedas e estrelas. |
