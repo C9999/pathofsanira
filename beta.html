@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>v 1.80 — Path of Sanira — Beta</title>
+<title>v 1.81 — Path of Sanira — Beta</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2225%22 fill=%22%23F28C28%22 stroke=%22%23F9C784%22 stroke-width=%224%22/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -102,7 +102,7 @@ button.alt{background:#2E2760;color:#F5EFE0;border:1px solid #6B5FB5}
 
 <div id="draw" class="scr off"><div id="drawTitleSlot"><h2>Sua tiragem</h2><button id="go" class="off">Começar a meditar</button></div><div id="cards"></div><div id="drawControls"><button id="drawRedrawToggle" class="alt" aria-label="Sortear cartas novamente" title="Sortear cartas novamente">⟳</button><button id="drawFullscreenToggle" class="alt">Tela cheia</button><button id="drawMusicToggle" class="alt">Música: ligada</button></div></div>
 <div id="end" class="scr off"></div>
-<div id="homeControls"><button id="homeFullscreenToggle" class="alt">Tela cheia</button><button id="homeMusicToggle" class="alt">Música: ligada</button><button id="homeRankingToggle" class="alt">Ranking geral</button><span id="homeVersion">v1.80</span></div>
+<div id="homeControls"><button id="homeFullscreenToggle" class="alt">Tela cheia</button><button id="homeMusicToggle" class="alt">Música: ligada</button><button id="homeRankingToggle" class="alt">Ranking geral</button><span id="homeVersion">v1.81</span></div>
 
 
 
@@ -171,9 +171,9 @@ const CARDS=[
 {id:'imper',num:'III',nome:'A Imperatriz',poder:'Vida extra',desc:'Ganha mais uma vida. Ao colidir com o tucano, coleta-o como um Sonho, valendo 1 ponto.',cor:'#F28FB1'},
 {id:'carro',num:'VII',nome:'O Carro',poder:'Arrancada',desc:'Velocidade +40%.',cor:'#3FBFA8'},
 {id:'forca',num:'VIII',nome:'A Força',poder:'Sua habilidade principal',desc:'Começa a sessão com 3 níveis de vida.',cor:'#F28C28'},
-{id:'eremita',num:'IX',nome:'O Eremita',poder:'Flutuação',desc:'Segure no ar para planar.',cor:'#5B8DEF'},
+{id:'eremita',num:'IX',nome:'O Eremita',poder:'Flutuação',desc:'Segure no ar para planar por até 4 segundos a cada pulo.',cor:'#5B8DEF'},
 {id:'roda',num:'X',nome:'A Roda da Fortuna',poder:'Sorte',desc:'Cada Sonho coletado vale 1,5.',cor:'#B5D96B'},
-{id:'morte',num:'XIII',nome:'A Morte',poder:'Renascimento',desc:'Ao perder todas as vidas, ganha 3 vidas, fica totalmente cinza e perde os outros poderes.',cor:'#D95FD0'},
+{id:'morte',num:'XIII',nome:'A Morte',poder:'Renascimento',desc:'Ao perder todas as vidas, renasce com 3 vidas; as bolinhas de vida ficam magenta, Sanira fica totalmente cinza e os outros poderes são perdidos. Recebe 3 segundos de invulnerabilidade.',cor:'#D95FD0'},
 {id:'torre',num:'XVI',nome:'A Torre',poder:'Relâmpago',desc:'Libera 1 raio por nível. Os raios não utilizados se acumulam nos níveis seguintes.',cor:'#E8604C'},
 {id:'lua',num:'XVIII',nome:'A Lua',poder:'Noite eterna',desc:'Menos visão, pontos x1,5.',cor:'#E6E9F0'},
 {id:'sol',num:'XIX',nome:'O Sol',poder:'Proteção solar',desc:'Reduz em 0,5 o dano recebido em colisões com inimigos.',cor:'#F3C74F'}];
@@ -423,7 +423,7 @@ function update(rdt){
  if(state==='intro'){S.intro-=rdt;if(S.intro<=0){PX=190;groundSlope=SLOPE;state='play';}return;}
  if(state==='play'&&!S.dead&&!S.ending)S.elapsed+=dt;
  if(state==='play'&&!S.dead&&!S.ending){S.dist+=S.speed*dt;S.levelElapsed+=dt;if(testMode&&S.levelElapsed>=35){S.ending=0.9;}else{if(S.level===5&&!S.level5Boost&&S.levelElapsed>=60){S.level5Boost=true;applyLevelSpeed();}if(S.level<5&&!S.transitionPhase&&S.levelElapsed>=35)beginLevelTransition();advanceTransition(dt);spawnAhead();}}
- let g=S.g;if(P.eremita&&holding&&S.vz<0&&S.z>0&&S.float<2){g*=.25;S.float+=rdt;U.eremita+=rdt;}
+ let g=S.g;if(P.eremita&&holding&&S.vz<0&&S.z>0&&S.float<4){g*=.25;S.float+=rdt;U.eremita+=rdt;}
  if(S.z>0||S.vz>0){S.vz-=g*dt;S.z+=S.vz*dt;if(S.z<=0){S.z=0;S.vz=0;S.float=0;}}
  if(S.flash>0)S.flash-=rdt;if(S.invuln>0)S.invuln-=dt;if(S.face>0)S.face-=rdt;if(S.spin>0)S.spin=Math.max(0,S.spin-rdt);if(S.sacerCooldown>0)S.sacerCooldown=Math.max(0,S.sacerCooldown-dt);if(S.sacerAura>0)S.sacerAura=Math.max(0,S.sacerAura-rdt);
  const pcx=PX,pcy=gy(PX)-67-S.z;
@@ -777,7 +777,7 @@ function render(){
   }else{towerButton.style.display='none';$('tbCount').textContent='';}
 
   const lives=[];if(P.forca)for(let i=0;i<3;i++)lives.push('#F28C28');else lives.push('#F28C28');if(P.imper)lives.push('#F28FB1');
-  if(S.morteGray){lives.length=0;lives.push('#9A9A9A');}
+  if(S.morteGray){lives.length=0;for(let i=0;i<3;i++)lives.push('#D95FD0');}
   let remaining=Math.max(0,S.lives);const ly=49; lives.forEach((color,i)=>{const cx=22+i*23,fill=Math.max(0,Math.min(1,remaining));ctx.beginPath();ctx.arc(cx,ly,7,0,Math.PI*2);ctx.fillStyle='rgba(255,255,255,.22)';ctx.fill();if(fill>0){ctx.save();ctx.beginPath();ctx.arc(cx,ly,7,0,Math.PI*2);ctx.clip();ctx.fillStyle=color;if(fill>=1)ctx.fillRect(cx-8,ly-8,16,16);else ctx.fillRect(cx-8,ly-8,8,16);ctx.restore();}ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,ly,7,0,Math.PI*2);ctx.stroke();remaining-=1;});
   }
 
