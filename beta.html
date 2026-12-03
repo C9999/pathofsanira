@@ -527,8 +527,6 @@ async function finish(){
  const won=!S.dead,elapsedMs=Math.round((S.elapsed||0)*1000),entry={id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(36).slice(2)),score:Math.round(S.score),elapsedMs,level:S.level,dreams:Math.round((S.stars||0)*10),cards:cards.map(c=>c.cor)};
  currentRankId=entry.id;
  const powers=cards.map(c=>'<div class="pu"><span class="dot" style="background:'+c.cor+'"></span><div><b>'+c.nome+'</b><small>'+c.desc+'</small></div></div>').join('');
- $('end').innerHTML='<div id="tarotInterpretation"><h2>Meditação interrompida</h2><p id="interpretationStatus">Conectando-se à leitura das cartas...</p></div>';
- $('end').classList.remove('off');$('powerBtn').style.display='none';
  let tarotData=null;
  try{const response=await fetch('data/interpretacoes-tarot.json',{cache:'no-store'});if(!response.ok)throw new Error('Não foi possível carregar as interpretações.');tarotData=await response.json();}catch(error){console.error(error);}
  const ordemCartas=Object.keys(tarotData?.cartas||{});
@@ -538,19 +536,8 @@ async function finish(){
   'O momento pode combinar abertura e incerteza. Reúna informações, respeite seus limites e permita que a compreensão amadureça antes de decidir.',
   'As cartas sugerem uma passagem que pede equilíbrio entre intenção e realidade. Nem tudo está definido; suas escolhas ainda podem influenciar o caminho.'
  ];
- let interpretation=options[Math.floor(Math.random()*options.length)];
- let interpretationSource='json';
- try{
-  if(!googleCredential)throw new Error('Sessão Google indisponível.');
-  const generated=await apiRequest('/api/interpretacao',{method:'POST',body:JSON.stringify({
-   credential:googleCredential,
-   cards:cards.map(card=>({id:card.id,name:card.nome,description:card.desc||''})),
-   references:options
-  })});
-  if(typeof generated.interpretation==='string'&&generated.interpretation.trim()){
-   interpretation=generated.interpretation.trim();interpretationSource='ia';
-  }
- }catch(error){console.warn('Interpretação por IA indisponível; usando JSON.',error);}
+ const interpretation=options[Math.floor(Math.random()*options.length)];
+ const interpretationSource='JSON';
  entry.interpretation=interpretation;
  entry.interpretationSource=interpretationSource;
  let ranking=[],rankingSecret=[],saveMessage='Resultado ainda não enviado.';
