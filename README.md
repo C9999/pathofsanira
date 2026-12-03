@@ -142,12 +142,12 @@ Modelo atual das cartas, em ordem de arcano. Os valores são sugestões e serão
 | 0 | O Louco | Pulo duplo | Um pulo extra no ar. |
 | I | O Mago | Ímã | Atrai moedas e estrelas próximas. |
 | II | A Sacerdotisa | Intuição | Segurar o toque desacelera o tempo por 2 s (recarrega). |
-| III | A Imperatriz | Vida x2 | Aguenta uma batida. |
+| III | A Imperatriz | Vida extra e Conquistadora | Ganha uma vida extra e coleta tucanos por 1 ponto cada. |
 | VII | O Carro | Arrancada | Mais velocidade e dash com toque duplo, que atravessa um obstáculo. |
-| VIII | A Força | Pulo maior | +35% de altura no pulo. Aparece em 90% das corridas como 1ª carta. |
+| VIII | A Força | Sua força é a sua maior habilidade | Começa com 3 níveis de vida. Aparece em 90% das corridas como 1ª carta. |
 | IX | O Eremita | Flutuação | Segurar no ar faz a personagem planar. |
-| X | A Roda da Fortuna | Sorte no jogo | Moedas douradas com o dobro de chance. |
-| XIII | A Morte | Segunda chance | Volta uma vez depois de bater, com 3 s de invulnerabilidade. |
+| X | A Roda da Fortuna | Sorte no jogo | Sonhos valem o dobro e aparecem com frequência 35% maior. |
+| XIII | A Morte | Segunda chance | Ao esgotar as vidas, renasce com 3 vidas, perde os demais poderes e recebe 3 s de invulnerabilidade. |
 | XVI | A Torre | Relâmpago | Limpa os obstáculos da tela, 1 vez por corrida. |
 | XVIII | A Lua | Noite eterna | Menos visão, pontuação x1,5. |
 | XIX | O Sol | Escudo solar | Absorve 1 batida e recarrega em 20 s. |
@@ -208,9 +208,9 @@ Cada poder tem uma cor, usada nas faixas das mangas e no V do peito da personage
 | 0 | O Louco | Pulo duplo | Ciano | `#5FCFE0` |
 | I | O Mago | Ímã | Roxo | `#A78BDB` |
 | II | A Sacerdotisa | Intuição | Verde | `#6CC38A` |
-| III | A Imperatriz | Vida x2 | Rosa | `#F28FB1` |
+| III | A Imperatriz | Vida extra e Conquistadora | Rosa | `#F28FB1` |
 | VII | O Carro | Arrancada | Turquesa | `#3FBFA8` |
-| VIII | A Força | Pulo maior | Laranja | `#F28C28` |
+| VIII | A Força | Sua força é a sua maior habilidade | Laranja | `#F28C28` |
 | IX | O Eremita | Flutuação | Azul | `#5B8DEF` |
 | X | A Roda da Fortuna | Sorte no jogo | Lima | `#B5D96B` |
 | XIII | A Morte | Segunda chance | Magenta | `#D95FD0` |
@@ -241,10 +241,14 @@ Cada poder tem uma cor, usada nas faixas das mangas e no V do peito da personage
 | O Eremita | Planar por até 4 s por pulo (v1.81). |
 | A Torre | Ativada por você, tocando no botão ⚡. Limpa os obstáculos da tela, 1 vez por corrida. |
 | O Mago | Atrai moedas e estrelas. |
-| A Roda da Fortuna | As moedas douradas passam de 2 para 4 entre as 10. |
+| A Roda da Fortuna | Sonhos comuns valem 20 pontos (30 com Lua) e aparecem com frequência 35% maior. |
 
-**Regras atuais dos poderes na v1.82:** A Sacerdotisa tem recarga de 10 segundos; cada tucano coletado pela Imperatriz vale 1 Sonho e 1 ponto fixos, sem multiplicadores de Lua ou Roda; O Carro aumenta a velocidade em 40%; O Eremita permite planar por até 4 segundos por pulo; A Morte, ao esgotar as vidas, renasce com 3 vidas, mostra as três bolinhas do HUD em magenta (`#D95FD0`), mantém Sanira cinza, concede 3 segundos de invulnerabilidade e remove os demais poderes.
+**Regras atuais dos poderes na v1.84:** A Sacerdotisa tem recarga de 10 segundos; cada tucano coletado pela Imperatriz vale 1 Sonho e 1 ponto fixos, sem multiplicadores de Lua ou Roda; O Carro aumenta a velocidade em 40%; O Eremita permite planar por até 4 segundos por pulo; A Morte, ao esgotar as vidas, renasce com 3 vidas, mostra as três bolinhas do HUD em magenta (`#D95FD0`), mantém Sanira cinza, concede 3 segundos de invulnerabilidade e remove os demais poderes.
 
 **Testes feitos:** 20 verificações automáticas em um navegador de teste (Chromium), todas passaram. Cobrem o pulo duplo do Louco e a recarga, a câmera lenta da Sacerdotisa, o renascimento da Morte, a ordem Sol, Imperatriz e Morte absorvendo batidas, o pulo da Força (+35%), o planar do Eremita, a velocidade do Carro, as moedas douradas da Roda, o bônus da Lua, o relâmpago da Torre e uma corrida completa com 10 moedas e 4 estrelas. Ainda não foi testada em um celular de verdade.
 
 **Fora da demo:** buracos, frase final com vocabulário de tarot, dash do Carro, tipos variados de inimigo e som.
+
+
+### v1.84 — nomes oficiais dos poderes
+Imperatriz: Vida extra e Conquistadora; Força: Sua força é a sua maior habilidade; Roda da Fortuna: Sorte no jogo; Morte: Segunda chance. As mecânicas permanecem inalteradas. As versões dos componentes de estudo são independentes da versão geral.
