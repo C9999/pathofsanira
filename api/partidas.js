@@ -152,6 +152,14 @@ module.exports = async function handler(req, res) {
 
     // Migra uma única vez as partidas antigas que ainda não têm as colunas visuais.
     const historicalRows = rows.slice(1);
+    // Corrige apenas timestamps UTC legados; preserva valores com offset local.
+    for (let i = 0; i < historicalRows.length; i++) {
+      const old = String(historicalRows[i][1] || '');
+      if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/.test(old)) continue;
+      const date = new Date(old);
+      if (Number.isNaN(date.getTime())) continue;
+      await sheetsRequest('partidas!B' + (i + 2), { method: 'PUT', body: { values: [[saoPauloTimestamp(date)]] } });
+    }
     const needsBackfill = historicalRows.some(row => {
       if (!row[9]) return false;
       const colors = colorsFromRow(row);
