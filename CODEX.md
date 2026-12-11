@@ -1,7 +1,7 @@
 # Path of Sanira — Codex do projeto
 
-**Versão principal:** v1.85  
-**Versão Beta:** v1.85 (sincronizada com a página principal)  
+**Versão principal:** v1.86  
+**Versão Beta:** v1.86 (sincronizada com a página principal)  
 **Repositório:** https://github.com/C9999/pathofsanira  
 **Produção:** https://pathofsanira.vercel.app/  
 **Beta:** https://pathofsanira.vercel.app/beta.html  
@@ -171,3 +171,7 @@ Path of Sanira é um jogo de ação e meditação com progressão por níveis, c
 - API de partidas grava horário de America/Sao_Paulo com offset ISO 8601; não migra registros antigos.
 - Botão de informação e rodapé das imagens de compartilhamento: Um jogo de meditação e tarot feito para Andreza e sua rede. Desenvolvido por @Carlos_h5
 - Principal, Beta e central de testes sincronizadas; catálogo mantém versão independente v0.8.
+
+### v1.86
+- Rodapé de compartilhamento com largura de 850 px, alinhado aos demais painéis.
+- Ao gravar nova partida, converte timestamps UTC legados (Z) para America/Sao_Paulo com offset; não altera timestamps já locais nem demais colunas.
