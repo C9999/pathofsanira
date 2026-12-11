@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>v1.84 — Path of Sanira — Beta</title>
+<title>v1.85 — Path of Sanira — Beta</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2225%22 fill=%22%23F28C28%22 stroke=%22%23F9C784%22 stroke-width=%224%22/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -78,6 +78,8 @@ button.alt{background:#2E2760;color:#F5EFE0;border:1px solid #6B5FB5}
 #homeControls button{position:absolute;pointer-events:auto;padding:8px 12px;font-size:12px}
 #homeMusicToggle{right:12px;bottom:48px}#homeVersion{position:absolute;right:12px;bottom:12px;color:#CFC8E8;font-size:10px;letter-spacing:.04em;pointer-events:none}#homeRankingToggle{left:12px;bottom:12px;display:none}
 #homeFullscreenToggle{right:12px;top:12px}
+#homeControls #homeInfoToggle{left:12px;top:12px;width:34px;height:34px;padding:0;border-radius:50%;font:bold 19px Georgia,serif}
+#homeInfoDialog{max-width:min(340px,calc(100% - 32px));background:#211C45;color:#F5EFE0;border:1px solid #E8C46A;border-radius:16px;padding:24px;text-align:center;line-height:1.5}#homeInfoDialog::backdrop{background:rgba(10,8,25,.75)}#homeInfoDialog button{margin-top:12px}
 @media(max-width:700px){#end{padding:8px}#end .end-layout{gap:7px}#end .end-panel{padding:9px}#end .stats{gap:5px}#end .stat{padding:6px}#end .stat b{font-size:16px}#end .pu{font-size:10px}#end button{padding:7px 8px;font-size:10px}}
 .stats{display:flex;gap:10px}
 .stat{flex:1;background:#2E2760;border-radius:10px;padding:8px 10px}
@@ -102,7 +104,7 @@ button.alt{background:#2E2760;color:#F5EFE0;border:1px solid #6B5FB5}
 
 <div id="draw" class="scr off"><div id="drawTitleSlot"><h2>Sua tiragem</h2><button id="go" class="off">Começar a meditar</button></div><div id="cards"></div><div id="drawControls"><button id="drawRedrawToggle" class="alt" aria-label="Sortear cartas novamente" title="Sortear cartas novamente">⟳</button><button id="drawFullscreenToggle" class="alt">Tela cheia</button><button id="drawMusicToggle" class="alt">Música: ligada</button></div></div>
 <div id="end" class="scr off"></div>
-<div id="homeControls"><button id="homeFullscreenToggle" class="alt">Tela cheia</button><button id="homeMusicToggle" class="alt">Música: ligada</button><button id="homeRankingToggle" class="alt">Ranking geral</button><span id="homeVersion">v1.84</span></div>
+<div id="homeControls"><button id="homeInfoToggle" class="alt" type="button" aria-label="Informações sobre o jogo">i</button><button id="homeFullscreenToggle" class="alt">Tela cheia</button><button id="homeMusicToggle" class="alt">Música: ligada</button><button id="homeRankingToggle" class="alt">Ranking geral</button><span id="homeVersion">v1.85</span></div><dialog id="homeInfoDialog" aria-label="Informações sobre o jogo"><p>Um jogo de meditação e tarot feito para Andreza e sua rede. Desenvolvido por @Carlos_h5</p><button type="button" id="homeInfoClose">Fechar</button></dialog>
 
 
 
@@ -364,6 +366,7 @@ function resetMusicDeck(){musicDeck=Array.from({length:MUSIC_TRACKS.length},(_,i
 function selectNextMusicTrack(){musicDeckPosition++;const index=musicDeck[musicDeckPosition%musicDeck.length];S.musicIndex=index;S.currentMusicName=MUSIC_TRACKS[index].name;if(musicDeckPosition===0){if(audioOn)startMeditationAudio(index);}else if(audioOn)changeMeditationTrack(index);}
 function refreshMusicButton(){const label='Música: '+(audioOn?'ligada':'desligada');$('homeMusicToggle').textContent=label;$('drawMusicToggle').textContent=label;}
  function toggleMusic(){audioOn=!audioOn;if(audioOn){startMeditationAudio(state==='play'||state==='intro'?(Number.isInteger(S.musicIndex)?S.musicIndex:0):0);}else stopMeditationAudio();refreshMusicButton();}
+ $('homeInfoToggle').addEventListener('click',()=>$('homeInfoDialog').showModal());$('homeInfoClose').addEventListener('click',()=>$('homeInfoDialog').close());
  $('homeMusicToggle').addEventListener('click',toggleMusic);$('drawMusicToggle').addEventListener('click',toggleMusic);
  async function toggleFullscreen(){try{if(!document.fullscreenElement){await document.documentElement.requestFullscreen();}else{await document.exitFullscreen();}}catch(e){console.warn('Tela cheia indisponível neste navegador.',e);}}
  $('homeFullscreenToggle').addEventListener('click',toggleFullscreen);$('drawFullscreenToggle').addEventListener('click',toggleFullscreen);
@@ -493,7 +496,7 @@ function createShareImage({score,elapsedMs,rankPosition,level,cards,won,interpre
   const interpretationLines=wrapLine(interpretation);
   const interpretationY=650,interpretationHeight=58+interpretationLines.length*lineHeight+28;
   const statsY=interpretationY+interpretationHeight+22,statsHeight=245;
-  canvas.height=statsY+statsHeight+105;
+  canvas.height=statsY+statsHeight+135;
   const worlds={1:{top:'#A9D8EE',mid:'#C8E7F1',ground:'#86B890',dark:'#6FA283'},2:{top:'#7FB6A0',mid:'#B5D5B5',ground:'#477B54',dark:'#315E46'},3:{top:'#A9B7C8',mid:'#D1D8DC',ground:'#747B82',dark:'#555D68'},4:{top:'#B8D9EA',mid:'#E8F5FA',ground:'#E9F3F5',dark:'#C6E0EA'},5:{top:'#11132F',mid:'#292451',ground:'#35365F',dark:'#202342'}};
   const h=canvas.height,w=worlds[level]||worlds[1],grad=c.createLinearGradient(0,0,0,h);grad.addColorStop(0,w.top);grad.addColorStop(.55,w.mid);grad.addColorStop(1,w.ground);c.fillStyle=grad;c.fillRect(0,0,1080,h);
   if(level===1||level===2){for(let i=0;i<9;i++){const x=i*150-40,hh=120+(i%4)*45;c.fillStyle=level===1?'#A9B9DD':(i%2?'#3E704F':'#527F59');c.beginPath();c.moveTo(x,830);c.lineTo(x+75,830-hh);c.lineTo(x+150,830);c.fill();}if(level===2){for(let i=0;i<8;i++){const x=i*150+35;c.fillStyle='#315C42';c.fillRect(x,470,22,390);c.beginPath();c.arc(x+11,485,65,0,Math.PI*2);c.fillStyle='#477B54';c.fill();}}}
@@ -516,7 +519,7 @@ function createShareImage({score,elapsedMs,rankPosition,level,cards,won,interpre
   interpretationLines.forEach((line,i)=>c.fillText(line,540,interpretationY+58+i*lineHeight));
   c.fillStyle='rgba(20,18,43,.86)';c.beginPath();c.roundRect(115,statsY,850,statsHeight,30);c.fill();c.strokeStyle='rgba(207,200,232,.35)';c.lineWidth=2;c.stroke();c.beginPath();c.moveTo(540,statsY+38);c.lineTo(540,statsY+160);c.stroke();
   c.textAlign='center';c.fillStyle='#CFC8E8';c.font='700 24px system-ui,sans-serif';c.font='700 21px system-ui,sans-serif';c.fillText('Pontos feitos por '+String(playerName||'Jogadora')+':',340,statsY+58,420);c.font='700 24px system-ui,sans-serif';c.fillText('TEMPO DE MEDITAÇÃO',740,statsY+58);c.fillStyle='#F5EFE0';c.font='700 68px system-ui,sans-serif';c.fillText(score.toLocaleString('pt-BR'),340,statsY+140);c.fillText(formatTime(elapsedMs),740,statsY+140);c.font='700 30px system-ui,sans-serif';c.fillStyle='#E8C46A';c.fillText(rankPosition?'#'+rankPosition+' NO RANKING':'RANKING',540,statsY+205);
-  c.font='500 21px system-ui,sans-serif';c.fillStyle='#F5EFE0';c.textAlign='right';c.fillText('desenvolvido por @Carlos_h5',1040,h-34);
+  c.font='500 24px system-ui,sans-serif';c.textAlign='center';c.fillStyle='rgba(20,18,43,.86)';c.beginPath();c.roundRect(40,h-100,1000,76,18);c.fill();c.fillStyle='#F5EFE0';c.fillText('Um jogo de meditação e tarot feito para Andreza e sua rede.',540,h-69,950);c.fillText('Desenvolvido por @Carlos_h5',540,h-39,950);
   canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Falha ao gerar a imagem.')),'image/png');
  });
 }
