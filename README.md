@@ -1,4 +1,4 @@
-> **Estado atual:** página principal e Beta **v1.84** (Carro +40%, Eremita 4 s, Morte com 3 vidas e HUD magenta). Consulte [CODEX.md](CODEX.md) para regras atuais, estrutura, versionamento e histórico de decisões.\n\n# Path of Sanira — Escopo e fases
+> **Estado atual:** página principal e Beta **v1.85** (Carro +40%, Eremita 4 s, Morte com 3 vidas e HUD magenta). Consulte [CODEX.md](CODEX.md) para regras atuais, estrutura, versionamento e histórico de decisões.\n\n# Path of Sanira — Escopo e fases
 
 ## 1. Visão geral
 
@@ -253,6 +253,11 @@ Cada poder tem uma cor, usada nas faixas das mangas e no V do peito da personage
 ### v1.84 — nomes oficiais dos poderes
 Imperatriz: Vida extra e Conquistadora; Força: Sua força é a sua maior habilidade; Roda da Fortuna: Sorte no jogo; Morte: Segunda chance. As mecânicas permanecem inalteradas. As versões dos componentes de estudo são independentes da versão geral.
 
-Catálogo de cartas na central de testes: v0.8, com os nomes e descrições das 12 cartas sincronizados com o jogo v1.84.
+Catálogo de cartas na central de testes: v0.8, com os nomes e descrições das 12 cartas sincronizados com o jogo v1.85.
  
 O catálogo v0.8 adapta a altura das cartas às descrições e amplia o espaço entre fileiras.
+
+
+### v1.85
+- Novas partidas gravadas com horário ISO 8601 de America/Sao_Paulo, incluindo offset; registros antigos preservados.
+- Botão de informação na tela inicial e novo crédito nas imagens de compartilhamento geral e secreto: Um jogo de meditação e tarot feito para Andreza e sua rede. Desenvolvido por @Carlos_h5
