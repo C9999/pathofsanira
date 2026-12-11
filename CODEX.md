@@ -1,7 +1,7 @@
 # Path of Sanira — Codex do projeto
 
-**Versão principal:** v1.84  
-**Versão Beta:** v1.84 (sincronizada com a página principal)  
+**Versão principal:** v1.85  
+**Versão Beta:** v1.85 (sincronizada com a página principal)  
 **Repositório:** https://github.com/C9999/pathofsanira  
 **Produção:** https://pathofsanira.vercel.app/  
 **Beta:** https://pathofsanira.vercel.app/beta.html  
@@ -166,3 +166,8 @@ Path of Sanira é um jogo de ação e meditação com progressão por níveis, c
 - Catálogo `Cartas.html` v0.7: nomes, cores e descrições das 12 cartas sincronizados com a versão geral v1.84; central de testes atualizada.
 
 - Catálogo Cartas v0.8: altura adaptável ao conteúdo, espaçamento vertical de 30 px no desktop e 24 px no celular, sem alterar textos ou mecânicas.
+
+### v1.85 — horário e créditos
+- API de partidas grava horário de America/Sao_Paulo com offset ISO 8601; não migra registros antigos.
+- Botão de informação e rodapé das imagens de compartilhamento: Um jogo de meditação e tarot feito para Andreza e sua rede. Desenvolvido por @Carlos_h5
+- Principal, Beta e central de testes sincronizadas; catálogo mantém versão independente v0.8.
