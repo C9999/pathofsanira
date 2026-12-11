@@ -6,6 +6,14 @@ const {
   sendError
 } = require('./_lib/google');
 
+function saoPauloTimestamp(date = new Date()) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23', timeZoneName: 'longOffset'
+  }).formatToParts(date).map(({type, value}) => [type, value]));
+  return parts.year + '-' + parts.month + '-' + parts.day + 'T' + parts.hour + ':' + parts.minute + ':' + parts.second + '.' + String(date.getUTCMilliseconds()).padStart(3, '0') + parts.timeZoneName.replace('GMT', '');
+}
+
 function normalizeHex(value) {
   const match = /^#?([0-9a-f]{6})$/i.exec(String(value || '').trim());
   return match ? '#' + match[1].toUpperCase() : '';
@@ -167,7 +175,7 @@ module.exports = async function handler(req, res) {
     const cardColors = [0, 1, 2].map(index => normalizeHex(cards[index]));
     const values = [[
       id,
-      new Date().toISOString(),
+      saoPauloTimestamp(),
       user.sub,
       user.email,
       user.name,
