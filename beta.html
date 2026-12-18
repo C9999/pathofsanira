@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>v1.86 — Path of Sanira — Beta</title>
+<title>v1.87 — Path of Sanira — Beta</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2225%22 fill=%22%23F28C28%22 stroke=%22%23F9C784%22 stroke-width=%224%22/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -104,7 +104,7 @@ button.alt{background:#2E2760;color:#F5EFE0;border:1px solid #6B5FB5}
 
 <div id="draw" class="scr off"><div id="drawTitleSlot"><h2>Sua tiragem</h2><button id="go" class="off">Começar a meditar</button></div><div id="cards"></div><div id="drawControls"><button id="drawRedrawToggle" class="alt" aria-label="Sortear cartas novamente" title="Sortear cartas novamente">⟳</button><button id="drawFullscreenToggle" class="alt">Tela cheia</button><button id="drawMusicToggle" class="alt">Música: ligada</button></div></div>
 <div id="end" class="scr off"></div>
-<div id="homeControls"><button id="homeInfoToggle" class="alt" type="button" aria-label="Informações sobre o jogo">i</button><button id="homeFullscreenToggle" class="alt">Tela cheia</button><button id="homeMusicToggle" class="alt">Música: ligada</button><button id="homeRankingToggle" class="alt">Ranking geral</button><span id="homeVersion">v1.86</span></div><dialog id="homeInfoDialog" aria-label="Informações sobre o jogo"><p>Um jogo de meditação e tarot feito para Andreza e sua rede. Desenvolvido por @Carlos_h5</p><button type="button" id="homeInfoClose">Fechar</button></dialog>
+<div id="homeControls"><button id="homeInfoToggle" class="alt" type="button" aria-label="Informações sobre o jogo">i</button><button id="homeFullscreenToggle" class="alt">Tela cheia</button><button id="homeMusicToggle" class="alt">Música: ligada</button><button id="homeRankingToggle" class="alt">Ranking geral</button><span id="homeVersion">v1.87</span></div><dialog id="homeInfoDialog" aria-label="Informações sobre o jogo"><p>Um jogo de meditação e tarot feito para Andreza e sua rede. Desenvolvido por @Carlos_h5</p><button type="button" id="homeInfoClose">Fechar</button></dialog>
 
 
 
@@ -530,7 +530,7 @@ async function finish(){
  const won=!S.dead,elapsedMs=Math.round((S.elapsed||0)*1000),entry={id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(36).slice(2)),score:Math.round(S.score),elapsedMs,level:S.level,dreams:Math.round((S.stars||0)*10),cards:cards.map(c=>c.cor)};
  currentRankId=entry.id;
  const powers=cards.map(c=>'<div class="pu"><span class="dot" style="background:'+c.cor+'"></span><div><b>'+c.nome+'</b><small>'+c.desc+'</small></div></div>').join('');
- let ranking=[],rankingSecret=[],saveMessage='Resultado ainda não enviado.';
+ let ranking=[],rankingSecret=[],rankingError='',saveMessage='Resultado ainda não enviado.';
 
  let tarotData=null;
  try{
@@ -560,7 +560,7 @@ async function finish(){
   const secretEnabled=!cards.some(card=>card.id==='forca'),active=secretEnabled?'secret':'general';
   const generalRows=renderRankingRows(general,currentRankId,true,'general');
   const secretRows=renderRankingRows(secret,currentRankId,true,'secret');
-  $('end').innerHTML='<div class="end-layout"><section class="end-panel"><h2>'+(won?'Sessão concluída':'Meditação interrompida')+'</h2><div class="stats"><div class="stat"><b>'+Math.round(S.score).toLocaleString('pt-BR')+'</b><span>Pontos</span></div><div class="stat"><b>'+formatTime(elapsedMs)+'</b><span>Tempo meditando</span></div><div class="stat"><b>'+S.level+'</b><span>Nível</span></div><div class="stat"><b>'+(S.stars*10).toLocaleString('pt-BR')+'</b><span>Sonhos</span></div></div><div style="font-size:13px;color:#CFC8E8">Poderes usados</div>'+powers+'<p id="saveStatus">'+escapeRankingHtml(saveMessage)+'</p><div class="end-actions"><button id="backMenu">Voltar à tela inicial</button></div></section><section class="end-panel">'+rankingTabsMarkup(generalRows,secretRows,active,secretEnabled)+'<small id="shareStatus"></small></section></div>';
+  $('end').innerHTML='<div class="end-layout"><section class="end-panel"><h2>'+(won?'Sessão concluída':'Meditação interrompida')+'</h2><div class="stats"><div class="stat"><b>'+Math.round(S.score).toLocaleString('pt-BR')+'</b><span>Pontos</span></div><div class="stat"><b>'+formatTime(elapsedMs)+'</b><span>Tempo meditando</span></div><div class="stat"><b>'+S.level+'</b><span>Nível</span></div><div class="stat"><b>'+(S.stars*10).toLocaleString('pt-BR')+'</b><span>Sonhos</span></div></div><div style="font-size:13px;color:#CFC8E8">Poderes usados</div>'+powers+'<p id="saveStatus">'+escapeRankingHtml(saveMessage)+'</p><div class="end-actions"><button id="backMenu">Voltar à tela inicial</button></div></section><section class="end-panel">'+rankingTabsMarkup(rankingError?'<p>'+escapeRankingHtml(rankingError)+'</p>':generalRows,rankingError?'<p>'+escapeRankingHtml(rankingError)+'</p>':secretRows,active,secretEnabled)+'<small id="shareStatus"></small></section></div>';
   $('end').classList.remove('off');$('powerBtn').style.display='none';$('backMenu').onclick=showMenu;
   setupRankingTabs($('end'));bindRankingCardModals($('end'),general,secret);
   const rankIndex=general.findIndex(r=>r.id===currentRankId),rankPosition=rankIndex>=0?rankIndex+1:null;
@@ -573,11 +573,15 @@ async function finish(){
  rankingLoadPromise=(async()=>{
    try{
     if(!googleCredential)throw new Error('Entre com sua conta Google para registrar a partida.');
-    await apiRequest('/api/partidas',{method:'POST',body:JSON.stringify({credential:googleCredential,partida:entry})});
+    const saved=await apiRequest('/api/partidas',{method:'POST',body:JSON.stringify({credential:googleCredential,partida:entry})});
+    if(!saved.saved)throw new Error('O servidor não confirmou o registro.');
     saveMessage='Partida registrada no ranking online.';
+   }catch(error){saveMessage='Não foi possível confirmar o registro da partida: '+error.message;}
+   try{
+    if(!googleCredential)throw new Error('Entre com sua conta Google autorizada.');
     const result=await apiRequest('/api/ranking',{headers:{Authorization:'Bearer '+googleCredential}});
     ranking=result.partidas||[];rankingSecret=result.rankingSecreto||[];
-   }catch(error){saveMessage=error.message;}
+   }catch(error){rankingError='Não foi possível consultar o ranking: '+error.message;}
  })();
 }
 

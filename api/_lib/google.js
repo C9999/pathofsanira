@@ -37,6 +37,7 @@ async function sheetsRequest(range, options = {}) {
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
+    console.warn('[Path of Sanira Sheets]', { operation: options.append ? 'append' : options.method || 'GET', range, status: response.status });
     const error = new Error(data.error?.message || 'Erro ao acessar Google Sheets.');
     error.statusCode = response.status;
     throw error;

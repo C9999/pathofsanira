@@ -6,14 +6,6 @@ const {
   sendError
 } = require('./_lib/google');
 
-function saoPauloTimestamp(date = new Date()) {
-  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit',
-    hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23', timeZoneName: 'longOffset'
-  }).formatToParts(date).map(({type, value}) => [type, value]));
-  return parts.year + '-' + parts.month + '-' + parts.day + 'T' + parts.hour + ':' + parts.minute + ':' + parts.second + '.' + String(date.getUTCMilliseconds()).padStart(3, '0') + parts.timeZoneName.replace('GMT', '');
-}
-
 function normalizeHex(value) {
   const match = /^#?([0-9a-f]{6})$/i.exec(String(value || '').trim());
   return match ? '#' + match[1].toUpperCase() : '';
@@ -47,7 +39,8 @@ const CARD_NAMES = {
 function colorsFromRow(row) {
   let cards = [];
   try {
-    cards = JSON.parse(String(row[9] || '[]'));
+    const parsed = JSON.parse(String(row[9] || '[]'));
+    cards = Array.isArray(parsed) ? parsed : [];
   } catch (_) {
     cards = [];
   }
@@ -152,38 +145,16 @@ module.exports = async function handler(req, res) {
 
     // Migra uma única vez as partidas antigas que ainda não têm as colunas visuais.
     const historicalRows = rows.slice(1);
-    // Corrige apenas timestamps UTC legados; preserva valores com offset local.
-    for (let i = 0; i < historicalRows.length; i++) {
-      const old = String(historicalRows[i][1] || '');
-      if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/.test(old)) continue;
-      const date = new Date(old);
-      if (Number.isNaN(date.getTime())) continue;
-      await sheetsRequest('partidas!B' + (i + 2), { method: 'PUT', body: { values: [[saoPauloTimestamp(date)]] } });
-    }
     const needsBackfill = historicalRows.some(row => {
       if (!row[9]) return false;
       const colors = colorsFromRow(row);
       const names = namesFromColors(colors);
       return names.some((name, index) => String(row[10 + index] || '') !== name);
     });
-    const sheetId = await getSheetId('partidas');
-    if (needsBackfill) {
-      const values = historicalRows.map(row => namesFromColors(colorsFromRow(row)));
-      await sheetsRequest('partidas!K2:M' + (historicalRows.length + 1), {
-        method: 'PUT',
-        body: { values }
-      });
-      const formatRequests = [];
-      values.forEach((colors, index) => {
-        formatRequests.push(...colorFormatRequests(sheetId, index + 2, colors));
-      });
-      if (formatRequests.length) await sheetsBatchUpdate(formatRequests);
-    }
-
     const cardColors = [0, 1, 2].map(index => normalizeHex(cards[index]));
     const values = [[
       id,
-      saoPauloTimestamp(),
+      new Date().toISOString(),
       user.sub,
       user.email,
       user.name,
@@ -201,11 +172,31 @@ module.exports = async function handler(req, res) {
       append: true,
       body: { values }
     });
-    const rowNumber = rowNumberFromAppend(appendResult, rows.length + 1);
-    const formatRequests = colorFormatRequests(sheetId, rowNumber, cardColors);
-    if (formatRequests.length) await sheetsBatchUpdate(formatRequests);
+    // A partida já foi gravada. A formatação não deve transformar um sucesso em erro.
+    let colorsFormatted = false;
+    try {
+      const sheetId = await getSheetId('partidas');
+      if (needsBackfill) {
+        const values = historicalRows.map(row => namesFromColors(colorsFromRow(row)));
+        await sheetsRequest('partidas!K2:M' + (historicalRows.length + 1), {
+          method: 'PUT',
+          body: { values }
+        });
+        const formatRequests = [];
+        values.forEach((colors, index) => {
+          formatRequests.push(...colorFormatRequests(sheetId, index + 2, colors));
+        });
+        if (formatRequests.length) await sheetsBatchUpdate(formatRequests);
+      }
+      const rowNumber = rowNumberFromAppend(appendResult, rows.length + 1);
+      const formatRequests = colorFormatRequests(sheetId, rowNumber, cardColors);
+      if (formatRequests.length) await sheetsBatchUpdate(formatRequests);
+      colorsFormatted = true;
+    } catch (error) {
+      console.warn('[Path of Sanira] Partida salva; falha na formatação da planilha.', { status: error.statusCode || 500 });
+    }
 
-    return res.status(201).json({ saved: true, duplicate: false, colorsFormatted: true });
+    return res.status(201).json({ saved: true, duplicate: false, colorsFormatted });
   } catch (error) {
     return sendError(res, error);
   }

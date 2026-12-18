@@ -19,7 +19,7 @@ module.exports = async function handler(req, res) {
       elapsedMs: Number(row[6]) || 0,
       level: Number(row[7]) || 1,
       dreams: Number(row[8]) || 0,
-      cards: (() => { try { return JSON.parse(row[9] || '[]'); } catch { return []; } })(),
+      cards: (() => { try { const cards = JSON.parse(row[9] || '[]'); return Array.isArray(cards) ? cards : []; } catch { return []; } })(),
       cardNames: [10, 11, 12].map(index => String(row[index] || '')),
       isOwn: String(row[3] || '').trim().toLowerCase() === user.email,
       interpretation: String(row[3] || '').trim().toLowerCase() === user.email ? String(row[13] || '') : ''

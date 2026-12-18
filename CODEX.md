@@ -1,7 +1,7 @@
 # Path of Sanira — Codex do projeto
 
-**Versão principal:** v1.86  
-**Versão Beta:** v1.86 (sincronizada com a página principal)  
+**Versão principal:** v1.87  
+**Versão Beta:** v1.87 (sincronizada com a página principal)  
 **Repositório:** https://github.com/C9999/pathofsanira  
 **Produção:** https://pathofsanira.vercel.app/  
 **Beta:** https://pathofsanira.vercel.app/beta.html  
@@ -175,3 +175,10 @@ Path of Sanira é um jogo de ação e meditação com progressão por níveis, c
 ### v1.86
 - Rodapé de compartilhamento com largura de 850 px, alinhado aos demais painéis.
 - Ao gravar nova partida, converte timestamps UTC legados (Z) para America/Sao_Paulo com offset; não altera timestamps já locais nem demais colunas.
+
+### v1.87 — persistência e ranking
+- API volta a gravar novos horários em UTC (`new Date().toISOString()`), sem corrigir horários históricos nem modificar registros antigos para esse fim.
+- A formatação das cartas permanece; falhas nessa etapa após a gravação não invalidam o registro.
+- Principal e Beta consultam o ranking mesmo quando a gravação não é confirmada, exibindo erros de leitura separadamente. A API tolera dados antigos de cartas que não sejam arrays.
+- Registra falhas HTTP do Sheets por operação/status, sem credenciais.
+- Preserva as mecânicas e o compartilhamento da v1.86.
