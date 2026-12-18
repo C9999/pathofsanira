@@ -10,6 +10,7 @@ class BlobPreconditionFailedError extends Error {}
 function mockBlob(initial) {
   let data=initial, version=0, writes=0;
   return {BlobPreconditionFailedError, writes:()=>writes, current:()=>data,
+    head:async()=>({etag:String(version)}),
     get:async()=>data===null?null:{statusCode:200,stream:new Response(JSON.stringify(data)).body,blob:{etag:String(version)}},
     put:async(path,body,options)=>{
       if(options.ifMatch!==String(version)) throw new BlobPreconditionFailedError();
