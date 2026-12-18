@@ -2,81 +2,68 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
-const { runInNewContext } = require('node:vm');
-
-const user = { sub: 'test-sub', email: 'test@example.com', name: 'Test' };
-const headers = Array.from({length: 15}, (_, i) => 'header' + i);
-const rows = [
-  headers,
-  ['old-utc', '2026-12-11T01:39:21.048Z', user.sub, user.email, user.name, 80, 60000, 1, 8, '["#F28C28"]', 'A Força'],
-  ['old-local', '2026-12-10T22:39:21.048-03:00', user.sub, user.email, user.name, 100, 70000, 1, 10, 'null']
-];
-const entry = { id: 'new-test-game-001', score: 150, elapsedMs: 100000, level: 1, dreams: 15, cards: ['#F28C28', '#5FCFE0', '#A78BDB'], interpretation: 'Teste', interpretationSource: 'JSON' };
+const { createStorage } = require('../api/_lib/storage');
+const { catalogue, playerId, interpretationFields, resolveInterpretation, migrateRows, rankings } = require('../api/_lib/data');
 const source = name => readFileSync(join(__dirname, '..', name), 'utf8');
-function handler(name, mock) {
-  const module = { exports: {} };
-  runInNewContext(source(name), { module, require: () => mock, console: { warn() {} } }, { filename: name });
-  return module.exports;
-}
-function response() {
-  return { code: 0, data: null, setHeader() {}, status(code) { this.code = code; return this; }, json(data) { this.data = data; return this; } };
-}
-function mockSheets({ failFormatting = false, existing = rows } = {}) {
-  const calls = [];
-  return {
-    calls,
-    authorizePlayer: async () => user,
-    sheetsRequest: async (range, options = {}) => {
-      calls.push({ range, ...options });
-      if (options.append) return { updates: { updatedRange: 'partidas!A4:O4' } };
-      if (options.method === 'PUT') return {};
-      return { values: range.endsWith('A1:O1') ? [headers] : existing };
-    },
-    getSheetId: async () => { if (failFormatting) throw new Error('Formatting unavailable'); return 1; },
-    sheetsBatchUpdate: async () => {},
-    sendError: (res, error) => res.status(500).json({ error: error.message })
+const entry = { id:'new-test-game-001', score:150, elapsedMs:100000, level:1, dreams:15, cards:['#F28C28','#5FCFE0','#A78BDB'] };
+class BlobPreconditionFailedError extends Error {}
+function mockBlob(initial) {
+  let data=initial, version=0, writes=0;
+  return {BlobPreconditionFailedError, writes:()=>writes, current:()=>data,
+    get:async()=>data===null?null:{statusCode:200,stream:new Response(JSON.stringify(data)).body,blob:{etag:String(version)}},
+    put:async(path,body,options)=>{
+      if(options.ifMatch!==String(version)) throw new BlobPreconditionFailedError();
+      data=JSON.parse(body);version++;writes++;
+    }
   };
 }
-test('POST appends a UTC timestamp without rewriting old timestamps', async () => {
-  const mock = mockSheets();
-  const res = response();
-  await handler('api/partidas.js', mock)({ method: 'POST', body: { credential: 'fake', partida: entry } }, res);
-  assert.equal(res.code, 201);
-  assert.equal(res.data.saved, true);
-  const append = mock.calls.filter(call => call.append);
-  assert.equal(append.length, 1);
-  assert.equal(append[0].range, 'partidas!A3:O');
-  assert.equal(append[0].insertDataOption, 'OVERWRITE');
-  assert.match(append[0].body.values[0][1], /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
-  assert.equal(mock.calls.filter(call => call.range.startsWith('partidas!B') && call.method === 'PUT').length, 0);
+const owner={playerId:playerId('owner@example.com')};
+const another={playerId:playerId('another@example.com')};
+const cards=['louco','mago','sacer'];
+const text=catalogue.combinacoes.louco_mago_sacer.mensagens[2];
+const record={...entry,playerId:owner.playerId,createdAt:'2026-12-18T15:00:00Z',name:'Teste',cards,...interpretationFields(cards,text,'JSON','louco_mago_sacer_reflexao','2.1')};
+test('new records store a versioned catalogue reference, not repeated text',()=>{
+  assert.equal(record.interpretationId,'louco_mago_sacer_reflexao');
+  assert.equal(record.legacyInterpretation,undefined);
+  assert.equal(resolveInterpretation(record),text);
+  assert.throws(()=>interpretationFields(cards,'wrong','JSON','louco_mago_sacer_reflexao','2.1'),/inválida/);
 });
-test('POST confirms a saved game even if formatting fails', async () => {
-  const mock = mockSheets({ failFormatting: true });
-  const res = response();
-  await handler('api/partidas.js', mock)({ method: 'POST', body: { credential: 'fake', partida: entry } }, res);
-  assert.equal(res.code, 201);
-  assert.equal(res.data.saved, true);
-  assert.equal(res.data.colorsFormatted, false);
-  assert.equal(mock.calls.filter(call => call.append).length, 1);
+test('historical records preserve exact dates, text, names, scores and unmatched interpretations',()=>{
+  const email='owner@example.com',date='2026-12-12T23:42:21.375-03:00';
+  const rows=[['ID'],['old-game',date,'sub',email,'Teste',135,1234,2,10,JSON.stringify(['#5FCFE0','#A78BDB','#6CC38A']),'O Louco','O Mago','A Sacerdotisa',text,'JSON'],['old-other',date,'sub',email,'Teste',30,2222,1,0,JSON.stringify(['#5FCFE0','#A78BDB','#6CC38A']),'O Louco','O Mago','A Sacerdotisa','Texto antigo','JSON']];
+  const migrated=migrateRows(rows,[['Email'],[email,'Teste',true],['inactive@example.com','Inativa',false]]);
+  assert.equal(migrated.ranking.partidas.length,2);
+  assert.equal(migrated.ranking.partidas[0].createdAt,date);
+  assert.equal(migrated.ranking.partidas[0].score,135);
+  assert.equal(resolveInterpretation(migrated.ranking.partidas[0]),text);
+  assert.equal(resolveInterpretation(migrated.ranking.partidas[1]),'Texto antigo');
+  assert.equal(migrated.jogadoras.jogadoras[1].active,false);
 });
-test('POST prevents repeated sequential registration of the same id', async () => {
-  const mock = mockSheets({ existing: [...rows, [entry.id]] });
-  const res = response();
-  await handler('api/partidas.js', mock)({ method: 'POST', body: { credential: 'fake', partida: entry } }, res);
-  assert.equal(res.code, 200);
-  assert.equal(res.data.duplicate, true);
-  assert.equal(mock.calls.filter(call => call.append).length, 0);
+test('concurrent writes preserve both distinct results',async()=>{
+  const blob=mockBlob({schemaVersion:1,partidas:[]}),store=createStorage(blob);
+  await Promise.all([store.append(record),store.append({...record,id:'new-test-game-002'})]);
+  assert.equal(blob.current().partidas.length,2);
+  assert.equal(blob.writes(),2);
 });
-test('GET returns both UTC and local historical rows even with malformed card data', async () => {
-  const mock = mockSheets();
-  const res = response();
-  await handler('api/ranking.js', mock)({ method: 'GET', headers: { authorization: 'Bearer fake' } }, res);
-  assert.equal(res.code, 200);
-  assert.equal(res.data.partidas.length, 2);
-  assert.equal(res.data.partidas[0].id, 'old-local');
-  assert.equal(res.data.partidas[0].createdAt, rows[2][1]);
-  assert.equal(res.data.partidas[1].createdAt, rows[1][1]);
-  assert.equal(res.data.rankingSecreto.length, 1);
+test('concurrent retries with same ID never create duplicates',async()=>{
+  const blob=mockBlob({schemaVersion:1,partidas:[]}),store=createStorage(blob);
+  const outcomes=await Promise.all([store.append(record),store.append(record)]);
+  assert.equal(blob.current().partidas.length,1); assert.equal(blob.writes(),1);
+  assert.equal(outcomes.filter(r=>r.duplicate).length,1);
+  await assert.rejects(store.append({...record,playerId:another.playerId}),/utilizado/);
+});
+test('missing ranking fails closed instead of creating a blank history',async()=>{
+  const blob=mockBlob(null),store=createStorage(blob);
+  await assert.rejects(store.append(record),/indisponível/);assert.equal(blob.writes(),0);
+});
+test('rankings preserve general/secret behavior and do not expose other player interpretations or identifiers',()=>{
+  const force={...record,id:'force',cards:['forca','mago','sacer'],score:1000};
+  const ours=rankings([record,force],owner);
+  assert.equal(ours.partidas[0].id,'force');assert.equal(ours.rankingSecreto.length,1);
+  assert.equal(ours.rankingSecreto[0].interpretation,text);
+  const privateView=rankings([record],another).partidas[0];
+  assert.equal(privateView.isOwn,false);assert.equal(privateView.interpretation,'');
+  assert.equal(privateView.playerId,undefined);assert.equal(privateView.googleSub,undefined);
 });
 for (const filename of ['index.html', 'beta.html']) {
   test(filename + ': reads ranking when POST fails and shows failed confirmation', async () => {
@@ -104,27 +91,6 @@ for (const filename of ['index.html', 'beta.html']) {
     assert.match(result.rankingError, /Não foi possível consultar/);
   });
 }
-
-test('Sheets helper uses OVERWRITE and inspects protections on a 403 without retrying a write', async () => {
-  const module = { exports: {} };
-  const calls = [], warnings = [];
-  class JWT { async getAccessToken() { return { token: 'fake-token' }; } }
-  const process = { env: { GOOGLE_CLIENT_ID: 'fake', GOOGLE_SERVICE_ACCOUNT_EMAIL: 'service@example.com', GOOGLE_PRIVATE_KEY: 'fake', GOOGLE_SHEET_ID: 'fake-sheet' } };
-  const fetch = async (url, options) => {
-    calls.push({ url, method: options.method || 'GET' });
-    return calls.length === 1
-      ? { ok: false, status: 403, json: async () => ({ error: { message: 'Permission denied' } }) }
-      : { ok: true, status: 200, json: async () => ({ sheets: [{ properties: { title: 'partidas' }, protectedRanges: [{ protectedRangeId: 12, range: { sheetId: 0 }, requestingUserCanEdit: false }] }] }) };
-  };
-  runInNewContext(source('api/_lib/google.js'), { module, require: () => ({ JWT, OAuth2Client: class {} }), process, fetch, AbortSignal, console: { warn: (...args) => warnings.push(args) } });
-  await assert.rejects(module.exports.sheetsRequest('partidas!A3:O', { method: 'POST', append: true, insertDataOption: 'OVERWRITE', body: { values: [['test']] } }), /Permission denied/);
-  assert.equal(calls.length, 2);
-  assert.match(calls[0].url, /insertDataOption=OVERWRITE/);
-  assert.equal(calls[1].method, 'GET');
-  assert.match(decodeURIComponent(calls[1].url), /protectedRanges/);
-  assert.equal(warnings[1][1].protectedRanges[0].requestingUserCanEdit, false);
-  assert.equal(JSON.stringify(warnings).includes('fake-token'), false);
-});
 
 for (const filename of ['index.html', 'beta.html']) {
   test(filename + ': retry sends the same game ID without replaying', async () => {
