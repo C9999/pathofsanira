@@ -10,12 +10,24 @@ function createStorage(blob) {
     if (data.schemaVersion!==1 || !Array.isArray(data[kind])) throw unavailable();
     return {data,etag:result.blob.etag};
   }
+  // Obtain a mutation ETag from the authoritative metadata API; a GET response may
+  // provide a delivery ETag rather than the write precondition. Surround the origin
+  // read with metadata checks to avoid pairing old bytes with a newer version.
+  async function readForWrite(path,kind) {
+    for(let attempt=0;attempt<6;attempt++){
+      const before=await blob.head(path);
+      const result=await read(path,kind);
+      const after=await blob.head(path);
+      if(before.etag && before.etag===after.etag) return {...result,etag:after.etag};
+    }
+    throw unavailable();
+  }
   async function create(path,data) {
     return blob.put(path,JSON.stringify(data),{access:'private',addRandomSuffix:false,allowOverwrite:false,contentType:'application/json'});
   }
   async function append(record) {
     for(let attempt=0;attempt<6;attempt++){
-      const {data,etag}=await read(RANKING_PATH,'partidas');
+      const {data,etag}=await readForWrite(RANKING_PATH,'partidas');
       const found=data.partidas.find(p=>p.id===record.id);
       if(found) {
         if(found.playerId!==record.playerId) throw Object.assign(new Error('Identificador da partida já utilizado.'),{statusCode:409});
@@ -31,7 +43,7 @@ function createStorage(blob) {
     }
     throw Object.assign(new Error('Conflito temporário de gravação. Tente novamente.'),{statusCode:503});
   }
-  return {read,create,append};
+  return {read,readForWrite,create,append};
 }
 let cached;
 function storage(){return cached ||= createStorage(require('@vercel/blob'));}

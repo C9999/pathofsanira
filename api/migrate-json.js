@@ -31,8 +31,8 @@ module.exports=async(req,res)=>{
       if(JSON.stringify(existing.data)!==JSON.stringify(expected)) throw new Error('existing-storage-mismatch');
     }
     step="conditional-read";
-    const existing=await store.read(RANKING_PATH,'partidas');
-    const players=await store.read(PLAYERS_PATH,'jogadoras');
+    const existing=await store.readForWrite(RANKING_PATH,'partidas');
+    const players=await store.readForWrite(PLAYERS_PATH,'jogadoras');
     if(players.etag===existing.etag)throw new Error("same-etag");
     // Real CAS test uses the same bytes, never a fabricated game.
     step='conditional-reject';
