@@ -16,6 +16,38 @@ function serviceAccount() {
   });
 }
 
+// Read-only diagnostic; never log tokens, keys, cell values or player details.
+async function logAppendPermissionDiagnostic(token) {
+  try {
+    const fields = 'sheets(properties(title,gridProperties(rowCount,columnCount)),protectedRanges(protectedRangeId,range,warningOnly,requestingUserCanEdit,unprotectedRanges))';
+    const url = 'https://sheets.googleapis.com/v4/spreadsheets/' + encodeURIComponent(SHEET_ID) + '?fields=' + encodeURIComponent(fields);
+    const response = await fetch(url, {
+      headers: { Authorization: 'Bearer ' + token },
+      signal: AbortSignal.timeout(5000)
+    });
+    if (!response.ok) {
+      console.warn('[Path of Sanira Sheets permission diagnostic]', { metadataStatus: response.status });
+      return;
+    }
+    const data = await response.json();
+    const sheet = (data.sheets || []).find(item => item.properties?.title === 'partidas');
+    console.warn('[Path of Sanira Sheets permission diagnostic]', {
+      serviceAccount: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
+      sheetFound: !!sheet,
+      grid: sheet?.properties?.gridProperties,
+      protectedRanges: (sheet?.protectedRanges || []).map(item => ({
+        id: item.protectedRangeId,
+        range: item.range,
+        warningOnly: item.warningOnly === true,
+        requestingUserCanEdit: item.requestingUserCanEdit === true,
+        unprotectedRanges: item.unprotectedRanges || []
+      }))
+    });
+  } catch (_) {
+    console.warn('[Path of Sanira Sheets permission diagnostic]', { metadataUnavailable: true });
+  }
+}
+
 async function sheetsRequest(range, options = {}) {
   const auth = serviceAccount();
   const { token } = await auth.getAccessToken();
@@ -23,7 +55,7 @@ async function sheetsRequest(range, options = {}) {
   const baseUrl = 'https://sheets.googleapis.com/v4/spreadsheets/' + encodeURIComponent(SHEET_ID) +
     '/values/' + encodeURIComponent(range);
   const url = options.append
-    ? baseUrl + ':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS'
+    ? baseUrl + ':append?valueInputOption=RAW&insertDataOption=' + (options.insertDataOption === 'OVERWRITE' ? 'OVERWRITE' : 'INSERT_ROWS')
     : options.method === 'PUT'
       ? baseUrl + '?valueInputOption=RAW'
       : baseUrl;
@@ -38,6 +70,7 @@ async function sheetsRequest(range, options = {}) {
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
     console.warn('[Path of Sanira Sheets]', { operation: options.append ? 'append' : options.method || 'GET', range, status: response.status });
+    if (options.append && response.status === 403) await logAppendPermissionDiagnostic(token);
     const error = new Error(data.error?.message || 'Erro ao acessar Google Sheets.');
     error.statusCode = response.status;
     throw error;

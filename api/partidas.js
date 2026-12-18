@@ -167,9 +167,13 @@ module.exports = async function handler(req, res) {
       interpretation,
       interpretationSource
     ]];
-    const appendResult = await sheetsRequest('partidas!A:O', {
+    // Anchor at the last occupied row, so the server appends after existing data.
+    // Reuse the blank rows already allocated, instead of inserting rows into the grid.
+    const appendRange = 'partidas!A' + Math.max(1, rows.length) + ':O';
+    const appendResult = await sheetsRequest(appendRange, {
       method: 'POST',
       append: true,
+      insertDataOption: 'OVERWRITE',
       body: { values }
     });
     // A partida já foi gravada. A formatação não deve transformar um sucesso em erro.

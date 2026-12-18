@@ -45,6 +45,8 @@ test('POST appends a UTC timestamp without rewriting old timestamps', async () =
   assert.equal(res.data.saved, true);
   const append = mock.calls.filter(call => call.append);
   assert.equal(append.length, 1);
+  assert.equal(append[0].range, 'partidas!A3:O');
+  assert.equal(append[0].insertDataOption, 'OVERWRITE');
   assert.match(append[0].body.values[0][1], /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
   assert.equal(mock.calls.filter(call => call.range.startsWith('partidas!B') && call.method === 'PUT').length, 0);
 });
@@ -78,7 +80,7 @@ test('GET returns both UTC and local historical rows even with malformed card da
 });
 for (const filename of ['index.html', 'beta.html']) {
   test(filename + ': reads ranking when POST fails and shows failed confirmation', async () => {
-    const block = source(filename).match(/rankingLoadPromise=\(async\(\)=>\{([\s\S]*?)\n \}\)\(\);/);
+    const block = source(filename).match(/const loadRanking=async\(\)=>\{([\s\S]*?)\n \};/);
     assert.ok(block);
     const calls = [];
     const apiRequest = async url => {
@@ -86,7 +88,7 @@ for (const filename of ['index.html', 'beta.html']) {
       if (url === '/api/partidas') throw new Error('Falha simulada');
       return { partidas: [{ id: 'old' }], rankingSecreto: [] };
     };
-    const run = new Function('apiRequest', 'entry', 'googleCredential', 'return (async()=>{let ranking=[],rankingSecret=[],rankingError="",saveMessage="";' + block[1] + ';return {ranking,rankingSecret,rankingError,saveMessage};})()');
+    const run = new Function('apiRequest', 'entry', 'googleCredential', 'return (async()=>{let ranking=[],rankingSecret=[],rankingError="",saveMessage="",savedConfirmed=false;' + block[1] + ';return {ranking,rankingSecret,rankingError,saveMessage};})()');
     const result = await run(apiRequest, entry, 'fake');
     assert.deepEqual(calls, ['/api/partidas', '/api/ranking']);
     assert.equal(result.ranking[0].id, 'old');
@@ -94,11 +96,55 @@ for (const filename of ['index.html', 'beta.html']) {
     assert.equal(result.rankingError, '');
   });
   test(filename + ': distinguishes failed ranking read from successful save', async () => {
-    const block = source(filename).match(/rankingLoadPromise=\(async\(\)=>\{([\s\S]*?)\n \}\)\(\);/);
+    const block = source(filename).match(/const loadRanking=async\(\)=>\{([\s\S]*?)\n \};/);
     const apiRequest = async url => { if (url === '/api/partidas') return { saved: true }; throw new Error('Falha simulada'); };
-    const run = new Function('apiRequest', 'entry', 'googleCredential', 'return (async()=>{let ranking=[],rankingSecret=[],rankingError="",saveMessage="";' + block[1] + ';return {ranking,rankingSecret,rankingError,saveMessage};})()');
+    const run = new Function('apiRequest', 'entry', 'googleCredential', 'return (async()=>{let ranking=[],rankingSecret=[],rankingError="",saveMessage="",savedConfirmed=false;' + block[1] + ';return {ranking,rankingSecret,rankingError,saveMessage};})()');
     const result = await run(apiRequest, entry, 'fake');
     assert.match(result.saveMessage, /Partida registrada/);
     assert.match(result.rankingError, /Não foi possível consultar/);
+  });
+}
+
+test('Sheets helper uses OVERWRITE and inspects protections on a 403 without retrying a write', async () => {
+  const module = { exports: {} };
+  const calls = [], warnings = [];
+  class JWT { async getAccessToken() { return { token: 'fake-token' }; } }
+  const process = { env: { GOOGLE_CLIENT_ID: 'fake', GOOGLE_SERVICE_ACCOUNT_EMAIL: 'service@example.com', GOOGLE_PRIVATE_KEY: 'fake', GOOGLE_SHEET_ID: 'fake-sheet' } };
+  const fetch = async (url, options) => {
+    calls.push({ url, method: options.method || 'GET' });
+    return calls.length === 1
+      ? { ok: false, status: 403, json: async () => ({ error: { message: 'Permission denied' } }) }
+      : { ok: true, status: 200, json: async () => ({ sheets: [{ properties: { title: 'partidas' }, protectedRanges: [{ protectedRangeId: 12, range: { sheetId: 0 }, requestingUserCanEdit: false }] }] }) };
+  };
+  runInNewContext(source('api/_lib/google.js'), { module, require: () => ({ JWT, OAuth2Client: class {} }), process, fetch, AbortSignal, console: { warn: (...args) => warnings.push(args) } });
+  await assert.rejects(module.exports.sheetsRequest('partidas!A3:O', { method: 'POST', append: true, insertDataOption: 'OVERWRITE', body: { values: [['test']] } }), /Permission denied/);
+  assert.equal(calls.length, 2);
+  assert.match(calls[0].url, /insertDataOption=OVERWRITE/);
+  assert.equal(calls[1].method, 'GET');
+  assert.match(decodeURIComponent(calls[1].url), /protectedRanges/);
+  assert.equal(warnings[1][1].protectedRanges[0].requestingUserCanEdit, false);
+  assert.equal(JSON.stringify(warnings).includes('fake-token'), false);
+});
+
+for (const filename of ['index.html', 'beta.html']) {
+  test(filename + ': retry sends the same game ID without replaying', async () => {
+    const html = source(filename);
+    assert.match(html, /id="retrySave"/);
+    assert.match(html, /rankingLoadPromise=loadRanking\(\);await showRanking\(\)/);
+    const block = html.match(/const loadRanking=async\(\)=>\{([\s\S]*?)\n \};/);
+    const posted = [];
+    const apiRequest = async (url, options) => {
+      if (url === '/api/partidas') {
+        posted.push(JSON.parse(options.body).partida.id);
+        if (posted.length === 1) throw new Error('403');
+        return { saved: true };
+      }
+      return { partidas: posted.length === 1 ? [] : [{ id: entry.id }], rankingSecreto: [] };
+    };
+    const run = new Function('apiRequest', 'entry', 'googleCredential', 'return (async()=>{let ranking=[],rankingSecret=[],rankingError="",saveMessage="",savedConfirmed=false;const sync=async()=>{' + block[1] + '};await sync();const first=savedConfirmed;await sync();return { first, savedConfirmed, saveMessage };})()');
+    const result = await run(apiRequest, entry, 'fake');
+    assert.deepEqual(posted, [entry.id, entry.id]);
+    assert.equal(result.first, false);
+    assert.equal(result.savedConfirmed, true);
   });
 }

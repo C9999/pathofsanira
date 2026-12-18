@@ -1,7 +1,7 @@
 # Path of Sanira — Codex do projeto
 
-**Versão principal:** v1.87  
-**Versão Beta:** v1.87 (sincronizada com a página principal)  
+**Versão principal:** v1.88  
+**Versão Beta:** v1.88 (sincronizada com a página principal)  
 **Repositório:** https://github.com/C9999/pathofsanira  
 **Produção:** https://pathofsanira.vercel.app/  
 **Beta:** https://pathofsanira.vercel.app/beta.html  
@@ -182,3 +182,8 @@ Path of Sanira é um jogo de ação e meditação com progressão por níveis, c
 - Principal e Beta consultam o ranking mesmo quando a gravação não é confirmada, exibindo erros de leitura separadamente. A API tolera dados antigos de cartas que não sejam arrays.
 - Registra falhas HTTP do Sheets por operação/status, sem credenciais.
 - Preserva as mecânicas e o compartilhamento da v1.86.
+
+### v1.88 — diagnóstico do erro 403 na gravação
+- Mantém o append do Sheets, ancorado na última linha com dados, usando linhas vazias existentes (OVERWRITE), sem migração de horários.
+- Em caso de HTTP 403, consulta somente metadados de proteção da aba partidas com a conta de serviço; logs não contêm tokens ou valores de células.
+- Nova tentativa manual na tela de resultado mantém o mesmo ID, evitando repetir a rodada e preservando a verificação de duplicidade.
